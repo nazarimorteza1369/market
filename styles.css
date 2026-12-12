@@ -1379,23 +1379,25 @@ h1, h2, h3, h4 {
   }
   .offer-card .badges-inline {
     grid-area: badges;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 4px;
-    align-items: center;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 5px;
+    align-items: flex-start;
   }
   .offer-card .delivery-line,
   .offer-card .warranty-line {
-    font-size: 10.5px;
-    padding: 2px 6px;
+    font-size: 11px;
+    padding: 2px 8px;
     border-width: 1px;
-    line-height: 1.2;
+    line-height: 1.25;
   }
   .offer-card .select-offer-btn {
     grid-area: btn;
+    align-self: center;
+    justify-self: end;
     width: auto;
-    padding: 5px 10px;
-    font-size: 12px;
+    padding: 7px 14px;
+    font-size: 12.5px;
     white-space: nowrap;
   }
   .modal-card {
