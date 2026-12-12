@@ -225,8 +225,16 @@
         </div>
       </div>
       <table class="spec-table">
-        <tr><th>Seller</th><td>${escapeHtml(offer.seller_name)} — <strong>${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)} (${formatInt(offer.seller_review_count)} ratings)</td></tr>
+        <tr>
+          <th>Seller</th>
+          <td>
+            <div><strong>${escapeHtml(offer.seller_name)}</strong></div>
+            <div style="margin-top:3px;"><strong>${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)} <span class="muted">(${formatInt(offer.seller_review_count)} ratings)</span></div>
+          </td>
+        </tr>
         <tr><th>Time on Marketplace</th><td><span class="tenure-blue">${escapeHtml(offer.tenure_text)}</span></td></tr>
+        <tr><th>Shipping</th><td><span class="delivery-line">${escapeHtml(offer.delivery_text || sc.delivery_text)}</span></td></tr>
+        <tr><th>Warranty</th><td><span class="warranty-line">${escapeHtml(offer.warranty || sc.warranty)}</span></td></tr>
         <tr><th>Return Policy</th><td>${escapeHtml(sc.return_policy)}</td></tr>
       </table>
     `;
