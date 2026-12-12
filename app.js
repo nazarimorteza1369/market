@@ -75,7 +75,7 @@
     return `<span class="star-bar" aria-label="${r.toFixed(1)} out of 5 stars" style="--rating-pct:${pct}%;"><span class="star-bar-bg" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="star-bar-fill" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></span>`;
   }
 
-  function logEvent(eventType, offer, durationMs) {
+  function logEvent(eventType, offer, durationMs, conditionTag) {
     if (!state.sessionId) return;
     const sc = state.scenarios[state.currentIndex];
     if (!sc) return;
@@ -86,9 +86,10 @@
       event_type: eventType,
       offer_id: offer ? offer.offer_id : "",
       seller_id: offer ? offer.seller_id : "",
-      seller_group: offer ? offer.seller_group : "",
+      seller_group: offer ? offer.seller_group : (conditionTag || ""),
       display_rank: offer ? offer.display_rank : null,
-      duration_ms: durationMs || 0
+      duration_ms: durationMs || 0,
+      meta: conditionTag ? { condition: conditionTag } : {}
     });
   }
 
@@ -160,14 +161,9 @@
     heroImg.alt = sc.product_title;
     $("task-prompt").textContent = sc.prompt;
     const taskPolicy = sc.policy_condition || state.policyCondition;
-    const baseSortLabel =
-      taskPolicy === "diversity"
-        ? "Sorted by: Featured"
-        : "Sorted by: Most Popular";
-    $("sort-label").textContent =
-      Number(sc.has_discount) === 1
-        ? `${baseSortLabel} · Special Offers Available`
-        : baseSortLabel;
+    const rankTag = taskPolicy === "diversity" ? "top2" : "popularity";
+    const discTag = Number(sc.has_discount) === 1 ? "on" : "off";
+    const conditionTag = `rank=${rankTag};discount=${discTag}`;
     $("progress-pct").textContent = `${pct}%`;
     $("progress-fill").style.width = `${pct}%`;
 
@@ -208,7 +204,7 @@
       listEl.appendChild(card);
     });
 
-    logEvent("scenario_viewed", null, 0);
+    logEvent("scenario_viewed", null, 0, conditionTag);
   }
 
   function openOfferModal(offer, sc) {
