@@ -182,7 +182,7 @@
             <button type="button" class="seller-name-btn seller-name-lg" data-action="open-seller">${escapeHtml(offer.seller_name)}</button>
           </div>
           <div class="seller-rating-line">
-            Seller rating: <strong>${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)} <span class="muted">(${formatInt(offer.seller_review_count)} ratings)</span>
+            <span class="desktop-only-label">Seller rating: </span><strong>${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)} <span class="muted">(${formatInt(offer.seller_review_count)}<span class="desktop-only-label"> ratings</span>)</span>
           </div>
           <div class="seller-tenure-line tenure-blue">
             ${offer.years_active > 0 ? `${offer.years_active} years active` : "&lt;1 year active"}
@@ -190,11 +190,13 @@
         </div>
         <div class="price-col">
           <div class="price-pair">${renderPriceHtml(offer, sc)}</div>
-          <div class="delivery-line">${escapeHtml(offer.delivery_text || sc.delivery_text)}</div>
-          <div class="warranty-line">${escapeHtml(offer.warranty || sc.warranty)}</div>
+          <div class="badges-inline">
+            <div class="delivery-line">${escapeHtml(offer.delivery_text || sc.delivery_text)}</div>
+            <div class="warranty-line">${escapeHtml(offer.warranty || sc.warranty)}</div>
+          </div>
         </div>
         <div class="offer-action-col">
-          <button type="button" class="select-offer-btn" data-action="open-offer">View Offer Details</button>
+          <button type="button" class="select-offer-btn" data-action="open-offer"><span class="desktop-only-label">View Offer Details</span><span class="mobile-only-label">View Details</span></button>
         </div>
       `;
 
