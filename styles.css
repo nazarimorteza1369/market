@@ -1387,4 +1387,37 @@ h1, h2, h3, h4 {
     font-size: 12px;
     white-space: nowrap;
   }
+  .modal-card {
+    padding: 16px;
+  }
+  .modal-header {
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .modal-header h3 {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .detail-grid-compact {
+    grid-template-columns: 76px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .detail-grid-compact .offer-img-box {
+    width: 76px;
+    height: 76px;
+    padding: 4px;
+  }
+  .spec-table {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .spec-table th,
+  .spec-table td {
+    padding: 6px 8px;
+  }
+  .modal-actions {
+    margin-top: 14px;
+  }
 }

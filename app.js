@@ -217,19 +217,17 @@
 
     $("offer-modal-title").textContent = sc.product_title;
     $("offer-modal-content").innerHTML = `
-      <div class="detail-grid">
+      <div class="detail-grid detail-grid-compact">
         <div class="offer-img-box"><img src="${escapeHtml(sc.image_url)}" alt="${escapeHtml(sc.product_title)}" /></div>
-        <div>
+        <div class="detail-price-summary">
           <div class="price-pair">${renderPriceHtml(offer, sc)}</div>
-          <p class="small-note">${escapeHtml(sc.full_description)}</p>
+          <div style="margin-top:6px;"><span class="stock-pill">${escapeHtml(sc.availability)}</span></div>
         </div>
       </div>
       <table class="spec-table">
         <tr><th>Seller</th><td>${escapeHtml(offer.seller_name)} — <strong>${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)} (${formatInt(offer.seller_review_count)} ratings)</td></tr>
         <tr><th>Time on Marketplace</th><td><span class="tenure-blue">${escapeHtml(offer.tenure_text)}</span></td></tr>
-        <tr><th>Key Specifications</th><td>${escapeHtml(sc.short_specs)}</td></tr>
         <tr><th>Return Policy</th><td>${escapeHtml(sc.return_policy)}</td></tr>
-        <tr><th>Availability</th><td>${escapeHtml(sc.availability)}</td></tr>
       </table>
     `;
     $("modal-offer").classList.remove("hidden");
