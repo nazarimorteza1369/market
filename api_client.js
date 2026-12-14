@@ -474,14 +474,32 @@
       return { ok: true, completion_code: code };
     },
 
+    async supaFetchAllPaged(table, orderParam, serviceKey) {
+      const pageSize = 1000;
+      let offset = 0;
+      let all = [];
+      while (true) {
+        const batch = await supaReq(
+          `${table}?select=*&order=${orderParam}&limit=${pageSize}&offset=${offset}`,
+          "GET",
+          serviceKey
+        );
+        if (!Array.isArray(batch) || batch.length === 0) break;
+        all = all.concat(batch);
+        if (batch.length < pageSize) break;
+        offset += pageSize;
+      }
+      return all;
+    },
+
     async adminFetchAllCloud(serviceKey) {
       const [sessions, choices, shownOffers, events] = await Promise.all([
-        supaReq("sessions?select=*&order=created_at.desc&limit=5000", "GET", serviceKey),
-        supaReq("choices?select=*&order=created_at.asc&limit=20000", "GET", serviceKey),
-        supaReq("shown_offers?select=*&order=id.asc&limit=80000", "GET", serviceKey),
-        supaReq("events?select=*&order=event_id.asc&limit=80000", "GET", serviceKey)
+        this.supaFetchAllPaged("sessions", "created_at.desc", serviceKey),
+        this.supaFetchAllPaged("choices", "created_at.asc", serviceKey),
+        this.supaFetchAllPaged("shown_offers", "id.asc", serviceKey),
+        this.supaFetchAllPaged("events", "event_id.asc", serviceKey)
       ]);
-      return { sessions: sessions || [], choices: choices || [], shownOffers: shownOffers || [], events: events || [] };
+      return { sessions, choices, shownOffers, events };
     },
 
     async adminGetSummary(adminKey) {
