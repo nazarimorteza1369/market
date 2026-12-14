@@ -367,7 +367,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
-        }).catch(() => {});
+        }).catch((err) => console.warn("Event log failed:", err));
         return;
       }
 
@@ -390,7 +390,7 @@
         seller_group: payload.seller_group || "",
         display_rank: payload.display_rank != null ? payload.display_rank : null,
         duration_ms: payload.duration_ms || 0
-      }).catch(() => {});
+      }).catch((err) => console.warn("Event log failed:", err));
     },
 
     async submitChoice(payload) {
