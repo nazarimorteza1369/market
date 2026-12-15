@@ -530,6 +530,16 @@
         attRows.length > 0
           ? Number((attRows.reduce((acc, r) => acc + r.passed_attention_check, 0) / attRows.length).toFixed(4))
           : null;
+      const priceRows = completed.filter((s) => s.is_agent === 0 && s.noticed_price_diff);
+      const priceCheckRate =
+        priceRows.length > 0
+          ? Number(
+              (
+                priceRows.filter((r) => r.noticed_price_diff === "no" || r.noticed_price_diff === "yes_clearly" || r.noticed_price_diff === "yes_somewhat").length /
+                priceRows.length
+              ).toFixed(4)
+            )
+          : null;
 
       const cells = [];
       [
@@ -576,7 +586,8 @@
           human_completed: humanComp,
           agent_completed: agentComp,
           total_choices: choices.length,
-          attention_pass_rate: attRate
+          attention_pass_rate: attRate,
+          price_check_pass_rate: priceCheckRate
         },
         cells,
         recent_sessions: sessions.slice(0, 30).map((s) => Object.assign({}, s, { choices_count: choiceCounts[s.session_id] || 0 }))

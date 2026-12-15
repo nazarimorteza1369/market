@@ -25,6 +25,10 @@
     $("kpi-split").textContent = `${c.human_completed} / ${c.agent_completed}`;
     $("kpi-attention").textContent =
       c.attention_pass_rate === null ? "—" : `${(c.attention_pass_rate * 100).toFixed(1)}%`;
+    $("kpi-price-check").textContent =
+      c.price_check_pass_rate === null || c.price_check_pass_rate === undefined
+        ? "—"
+        : `${(c.price_check_pass_rate * 100).toFixed(1)}%`;
     $("kpi-choices").textContent = c.total_choices;
 
     const cellsBody = $("cells-tbody");
@@ -63,6 +67,18 @@
           : s.passed_attention_check === 0
           ? "Failed"
           : "Pending";
+      const priceBadge =
+        s.decision_maker === "agent"
+          ? "N/A"
+          : s.noticed_price_diff === "no"
+          ? "No (Noticed)"
+          : s.noticed_price_diff === "yes"
+          ? "Yes (Missed)"
+          : s.noticed_price_diff === "unsure"
+          ? "Unsure"
+          : s.noticed_price_diff
+          ? escapeHtml(s.noticed_price_diff)
+          : "Pending";
       tr.innerHTML = `
         <td><code>${escapeHtml(s.participant_code)}</code></td>
         <td>${escapeHtml(s.decision_maker)}</td>
@@ -71,6 +87,7 @@
         <td>${s.choices_count} / 4</td>
         <td>${s.completed ? "Completed" : "In Progress"}</td>
         <td>${attBadge}</td>
+        <td>${priceBadge}</td>
         <td>${escapeHtml(s.created_at)}</td>
       `;
       recBody.appendChild(tr);
