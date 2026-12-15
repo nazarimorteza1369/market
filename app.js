@@ -57,11 +57,7 @@
     return "$" + Number(val).toFixed(2);
   }
 
-  function renderPriceHtml(offer, sc) {
-    const isDiscounted = Number(offer.offer_price_usd) < Number(sc.base_price_usd);
-    if (isDiscounted) {
-      return `<span class="price-original">${formatUsd(sc.base_price_usd)}</span><span class="price-tag">${formatUsd(offer.offer_price_usd)}</span>`;
-    }
+  function renderPriceHtml(offer) {
     return `<span class="price-tag">${formatUsd(offer.offer_price_usd)}</span>`;
   }
 
