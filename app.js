@@ -58,7 +58,9 @@
   }
 
   function renderPriceHtml(offer) {
-    return `<span class="price-tag">${formatUsd(offer.offer_price_usd)}</span>`;
+    const fixed = Number(offer.offer_price_usd).toFixed(2);
+    const [whole, cents] = fixed.split(".");
+    return `<span class="price-tag" aria-label="$${fixed}"><span class="price-currency">$</span><span class="price-whole">${whole}</span><span class="price-cents">.${cents}</span></span>`;
   }
 
   function formatInt(val) {

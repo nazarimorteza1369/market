@@ -822,16 +822,45 @@ h1, h2, h3, h4 {
 }
 
 .price-tag {
-  display: inline-block;
-  font-size: 20px;
-  font-weight: 800;
+  display: inline-flex;
+  align-items: flex-start;
+  font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
   color: #0f172a;
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 3px 10px;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  background: transparent;
+  border: none;
+  padding: 0;
+  line-height: 1;
+}
+
+.price-currency {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 2px;
+  margin-right: 1px;
+}
+
+.price-whole {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.price-cents {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-top: 2px;
+  margin-left: 1px;
+}
+
+.price-pair-inline .price-whole {
+  font-size: 18px;
+}
+
+.price-pair-inline .price-currency,
+.price-pair-inline .price-cents {
+  font-size: 11px;
+  margin-top: 1px;
 }
 
 .delivery-line {
@@ -1361,9 +1390,15 @@ h1, h2, h3, h4 {
     gap: 5px;
   }
   .offer-card .price-tag {
-    font-size: 15px;
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 0;
+  }
+  .offer-card .price-whole {
+    font-size: 20px;
+  }
+  .offer-card .price-currency,
+  .offer-card .price-cents {
+    font-size: 11.5px;
+    margin-top: 1px;
   }
   .offer-card .price-original {
     font-size: 12px;
