@@ -88,14 +88,22 @@
   }
 
   function assignRandomSecondaryCues(estList, lowList) {
-    // Exact permutation of [4.4, 4.5, 4.6, 4.7, 4.8] + balanced delivery & warranty
-    // independently shuffled for BOTH seller groups (exact group mean = 4.60 on every page).
-    const applyGroup = (list) => {
+    // 1. Randomly assign the 10 neutral seller names (+ matching seller_id) across
+    //    both groups so NO seller name is systematically linked to seller history.
+    const namePool = shuffle(
+      estList.concat(lowList).map((s) => ({ seller_id: s.seller_id, seller_name: s.seller_name }))
+    );
+
+    // 2. Exact permutation of [4.4, 4.5, 4.6, 4.7, 4.8] + balanced delivery & warranty
+    //    independently shuffled for BOTH seller groups (exact group mean = 4.60 on every page).
+    const applyGroup = (list, offset) => {
       const ratings = shuffle(RATING_POOL);
       const deliveries = buildBalancedDelivery5();
       const warranties = buildBalancedWarranty5();
       return list.map((s, idx) =>
         Object.assign({}, s, {
+          seller_id: namePool[offset + idx].seller_id,
+          seller_name: namePool[offset + idx].seller_name,
           seller_rating: ratings[idx],
           delivery_text: deliveries[idx],
           warranty: warranties[idx]
@@ -103,8 +111,8 @@
       );
     };
 
-    const estSorted = applyGroup(estList).sort((a, b) => Number(b.seller_review_count) - Number(a.seller_review_count));
-    const lowSorted = applyGroup(lowList).sort((a, b) => Number(b.seller_review_count) - Number(a.seller_review_count));
+    const estSorted = applyGroup(estList, 0).sort((a, b) => Number(b.seller_review_count) - Number(a.seller_review_count));
+    const lowSorted = applyGroup(lowList, estList.length).sort((a, b) => Number(b.seller_review_count) - Number(a.seller_review_count));
     return { estRated: estSorted, lowRated: lowSorted };
   }
 
@@ -227,7 +235,7 @@
         return postLocalJson("/api/session/start", payload);
       }
 
-      const studyRes = await fetch("./scenarios_data.json");
+      const studyRes = await fetch("./scenarios_data.json?v=2");
       if (!studyRes.ok) throw new Error("Failed to load scenarios_data.json");
       const studyData = await studyRes.json();
 
