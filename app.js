@@ -376,8 +376,8 @@
         attention_answer: $("attention-check").value,
         noticed_seller_history: $("noticed-history").value,
         history_influence_rating: $("history-influence").value,
-        noticed_price_diff: $("noticed-price").value,
-        decision_rationale: $("decision-rationale").value,
+        noticed_price_diff: $("noticed-price") ? $("noticed-price").value : "",
+        decision_rationale: $("decision-rationale") ? $("decision-rationale").value : "",
         age_group: $("age-group").value,
         shopping_frequency: $("shopping-freq").value
       });
