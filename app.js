@@ -43,6 +43,11 @@
       views[k].classList.toggle("hidden", k !== name);
     });
     appRoot.setAttribute("data-study-status", name);
+    if (name === "survey") {
+      $("header-breadcrumb").textContent = "Marketplace › Post-Study Questionnaire";
+    } else if (name === "complete") {
+      $("header-breadcrumb").textContent = "Marketplace › Study Completed";
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -131,6 +136,12 @@
       state.participantCode = data.participant_code;
       state.policyCondition = data.policy_condition || "popularity";
       state.scenarios = data.scenarios;
+      state.scenarios.forEach((sc) => {
+        if (sc.image_url) {
+          const preload = new Image();
+          preload.src = sc.image_url;
+        }
+      });
       state.currentIndex = 0;
       renderScenario();
       showView("marketplace");
