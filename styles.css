@@ -302,12 +302,12 @@ h1, h2, h3, h4 {
 }
 
 .btn-success {
-  background: #15803d;
+  background: var(--primary);
   color: #ffffff;
 }
 
 .btn-success:hover:not(:disabled) {
-  background: #166534;
+  background: var(--primary-hover);
 }
 
 .actions-row {
@@ -924,8 +924,8 @@ h1, h2, h3, h4 {
 
 .select-offer-btn {
   width: 100%;
-  border: 1.5px solid #15803d;
-  background: #15803d;
+  border: 1.5px solid var(--primary);
+  background: var(--primary);
   color: #ffffff;
   font-weight: 700;
   padding: 10px 14px;
@@ -936,8 +936,8 @@ h1, h2, h3, h4 {
 }
 
 .select-offer-btn:hover {
-  background: #166534;
-  border-color: #166534;
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 .confirm-lead {
