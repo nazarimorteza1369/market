@@ -102,12 +102,17 @@
       estList.concat(lowList).map((s) => ({ seller_id: s.seller_id, seller_name: s.seller_name }))
     );
 
-    // 2. Exact permutation of [4.4, 4.5, 4.6, 4.7, 4.8] + balanced delivery & warranty
-    //    independently shuffled for BOTH seller groups (exact group mean = 4.60 on every page).
+    // 2. Build ONE shared 5-item delivery multiset ([2, 2, 1] with random singleton)
+    //    and ONE shared 5-item warranty multiset ([3, 2] with random majority) per page,
+    //    then give the EXACT same multisets (plus [4.4..4.8] ratings) to BOTH groups,
+    //    independently shuffled within each group and across attributes.
+    const sharedDelivery5 = buildBalancedDelivery5();
+    const sharedWarranty5 = buildBalancedWarranty5();
+
     const applyGroup = (list, offset) => {
       const ratings = shuffle(RATING_POOL);
-      const deliveries = buildBalancedDelivery5();
-      const warranties = buildBalancedWarranty5();
+      const deliveries = shuffle(sharedDelivery5);
+      const warranties = shuffle(sharedWarranty5);
       return list.map((s, idx) =>
         Object.assign({}, s, {
           seller_id: namePool[offset + idx].seller_id,
@@ -214,7 +219,8 @@
     const byProd = {};
     choiceRows.forEach((r) => {
       if (!byProd[r.scenario_id]) byProd[r.scenario_id] = [];
-      byProd[r.scenario_id].push(r.chosen_seller_id);
+      // Compute HHI over the 10 fixed seller profiles per product (offer_id), not randomized seller names
+      byProd[r.scenario_id].push(r.offer_id || r.chosen_seller_id);
     });
     const prodHhis = Object.values(byProd).map((sids) => {
       const n = sids.length;
@@ -638,7 +644,7 @@
           "session_id","participant_code","prolific_pid","is_agent","decision_maker","ai_model",
           "is_diverse","policy_condition","scenario_index","scenario_id","category_key","product_involvement",
           "has_discount","discount_pct","base_price_usd","chosen_price_usd",
-          "chosen_seller_id","chosen_seller_name","chose_low_history","chosen_seller_group",
+          "chosen_profile_id","chosen_seller_id","chosen_seller_name","chose_low_history","chosen_seller_group",
           "chosen_seller_rating","chosen_seller_reviews","chosen_delivery_text","chosen_warranty","chosen_rank","low_history_top2_pos",
           "inspected_count","inspected_low_history","inspected_established",
           "decision_time_ms","passed_attention_check","noticed_seller_history",
@@ -652,7 +658,7 @@
               c.session_id, s.participant_code, s.prolific_pid, s.is_agent, s.decision_maker, s.ai_model,
               c.is_diverse ?? s.is_diverse, c.policy_condition || s.policy_condition, c.scenario_index, c.scenario_id, c.category_key, c.product_involvement,
               c.has_discount, c.discount_pct, c.base_price_usd, c.chosen_price_usd,
-              c.chosen_seller_id, c.chosen_seller_name, c.chose_low_history, c.chosen_seller_group,
+              c.offer_id || "", c.chosen_seller_id, c.chosen_seller_name, c.chose_low_history, c.chosen_seller_group,
               c.chosen_seller_rating, c.chosen_seller_reviews, c.chosen_delivery_text || "", c.chosen_warranty || "", c.chosen_rank, c.low_history_top2_pos ?? "",
               c.inspected_count, c.inspected_low_history, c.inspected_established,
               c.decision_time_ms, s.passed_attention_check ?? "", s.noticed_seller_history,
