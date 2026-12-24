@@ -202,7 +202,7 @@
     const taskPolicy = sc.policy_condition || state.policyCondition;
     const rankTag = taskPolicy === "diversity" ? "top2" : "popularity";
     const discTag = Number(sc.has_discount) === 1 ? "on" : "off";
-    const conditionTag = `rank=${rankTag};discount=${discTag}`;
+    const conditionTag = `rank=${rankTag};discount=${discTag}${sc.page_seed != null ? `;seed=${sc.page_seed}` : ""}`;
     $("progress-pct").textContent = `${pct}%`;
     $("progress-fill").style.width = `${pct}%`;
 

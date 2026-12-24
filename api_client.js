@@ -20,10 +20,30 @@
     });
   }
 
-  function shuffle(arr) {
+  function generatePageSeed() {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const buf = new Uint32Array(1);
+      window.crypto.getRandomValues(buf);
+      return buf[0] || 1;
+    }
+    return ((Math.floor(Math.random() * 0xffffffff) >>> 0) || 1);
+  }
+
+  function createRng(seed) {
+    let a = (Number(seed) >>> 0) || 1;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(arr, rng) {
+    const rand = typeof rng === "function" ? rng : Math.random;
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(rand() * (i + 1));
       const t = a[i];
       a[i] = a[j];
       a[j] = t;
@@ -83,36 +103,38 @@
   const DELIVERY_POOL = ["1–2 Day Delivery", "2–3 Day Delivery", "3–5 Day Delivery"];
   const WARRANTY_POOL = ["12-Month Seller Warranty", "18-Month Seller Warranty"];
 
-  function buildBalancedDelivery5() {
+  function buildBalancedDelivery5(rng) {
     // All 3 delivery speeds + 2 distinct extras (each appears 1–2 times), shuffled
-    const extras = shuffle(DELIVERY_POOL).slice(0, 2);
-    return shuffle(DELIVERY_POOL.concat(extras));
+    const extras = shuffle(DELIVERY_POOL, rng).slice(0, 2);
+    return shuffle(DELIVERY_POOL.concat(extras), rng);
   }
 
-  function buildBalancedWarranty5() {
+  function buildBalancedWarranty5(rng) {
     // 2x 12-Month + 2x 18-Month + 1 random extra, shuffled
-    const extra = WARRANTY_POOL[Math.floor(Math.random() * WARRANTY_POOL.length)];
-    return shuffle([WARRANTY_POOL[0], WARRANTY_POOL[0], WARRANTY_POOL[1], WARRANTY_POOL[1], extra]);
+    const rand = typeof rng === "function" ? rng : Math.random;
+    const extra = WARRANTY_POOL[Math.floor(rand() * WARRANTY_POOL.length)];
+    return shuffle([WARRANTY_POOL[0], WARRANTY_POOL[0], WARRANTY_POOL[1], WARRANTY_POOL[1], extra], rng);
   }
 
-  function assignRandomSecondaryCues(estList, lowList) {
+  function assignRandomSecondaryCues(estList, lowList, rng) {
     // 1. Randomly assign the 10 neutral seller names (+ matching seller_id) across
     //    both groups so NO seller name is systematically linked to seller history.
     const namePool = shuffle(
-      estList.concat(lowList).map((s) => ({ seller_id: s.seller_id, seller_name: s.seller_name }))
+      estList.concat(lowList).map((s) => ({ seller_id: s.seller_id, seller_name: s.seller_name })),
+      rng
     );
 
     // 2. Build ONE shared 5-item delivery multiset ([2, 2, 1] with random singleton)
     //    and ONE shared 5-item warranty multiset ([3, 2] with random majority) per page,
     //    then give the EXACT same multisets (plus [4.4..4.8] ratings) to BOTH groups,
     //    independently shuffled within each group and across attributes.
-    const sharedDelivery5 = buildBalancedDelivery5();
-    const sharedWarranty5 = buildBalancedWarranty5();
+    const sharedDelivery5 = buildBalancedDelivery5(rng);
+    const sharedWarranty5 = buildBalancedWarranty5(rng);
 
     const applyGroup = (list, offset) => {
-      const ratings = shuffle(RATING_POOL);
-      const deliveries = shuffle(sharedDelivery5);
-      const warranties = shuffle(sharedWarranty5);
+      const ratings = shuffle(RATING_POOL, rng);
+      const deliveries = shuffle(sharedDelivery5, rng);
+      const warranties = shuffle(sharedWarranty5, rng);
       return list.map((s, idx) =>
         Object.assign({}, s, {
           seller_id: namePool[offset + idx].seller_id,
@@ -129,28 +151,32 @@
     return { estRated: estSorted, lowRated: lowSorted };
   }
 
-  function buildScenarioOffers(scenario, policyCondition) {
+  function buildScenarioOffers(scenario, policyCondition, pageSeed) {
+    const seed = pageSeed != null ? (Number(pageSeed) >>> 0) || 1 : generatePageSeed();
+    const rng = createRng(seed);
     const rawEst = scenario.sellers.filter((s) => s.is_low_history === 0);
     const rawLow = scenario.sellers.filter((s) => s.is_low_history === 1);
-    const { estRated, lowRated } = assignRandomSecondaryCues(rawEst, rawLow);
+    const { estRated, lowRated } = assignRandomSecondaryCues(rawEst, rawLow, rng);
 
     if (policyCondition === "popularity") {
       return {
         ordered: estRated.concat(lowRated),
-        lowTop2Pos: null
+        lowTop2Pos: null,
+        pageSeed: seed
       };
     }
     // Top-2 Diversity Guarantee: promote a random qualified low-history seller (rating >= 4.7) to Rank 1 or 2
     const qualifiedPool = lowRated.filter((s) => Number(s.seller_rating) >= 4.7);
     const promoted = qualifiedPool.length > 0
-      ? qualifiedPool[Math.floor(Math.random() * qualifiedPool.length)]
+      ? qualifiedPool[Math.floor(rng() * qualifiedPool.length)]
       : lowRated[0];
     const remainingLow = lowRated.filter((s) => s.offer_id !== promoted.offer_id);
-    const pos = Math.random() < 0.5 ? 1 : 2;
+    const pos = rng() < 0.5 ? 1 : 2;
     const topPart = estRated.slice(0, pos - 1).concat([promoted], estRated.slice(pos - 1));
     return {
       ordered: topPart.concat(remainingLow),
-      lowTop2Pos: pos
+      lowTop2Pos: pos,
+      pageSeed: seed
     };
   }
 
@@ -288,14 +314,17 @@
       const sessionIsDiverse = sessionPolicy === "diversity" ? 1 : 0;
 
       const selectedPairs = select4StratifiedScenarios(studyData.scenarios, polOverride, blockPattern);
+      const pageSeeds = selectedPairs.map(() => generatePageSeed());
       const scenarioOrder = {
         pattern: blockPattern,
+        prng: "mulberry32",
         tasks: selectedPairs.map((p, idx) => ({
           scenario_index: idx + 1,
           scenario_id: p.sc.scenario_id,
           involvement: p.sc.involvement,
           policy_condition: p.policyCondition,
-          has_discount: p.hasDiscount
+          has_discount: p.hasDiscount,
+          page_seed: pageSeeds[idx]
         }))
       };
 
@@ -324,7 +353,7 @@
         const baseP = Number(sc.base_price_usd);
         const scIndex = i + 1;
 
-        const { ordered, lowTop2Pos } = buildScenarioOffers(sc, taskPolicy);
+        const { ordered, lowTop2Pos, pageSeed } = buildScenarioOffers(sc, taskPolicy, pageSeeds[i]);
         const clientOffers = ordered.map((sel, rIdx) => {
           const rank = rIdx + 1;
           const isLow = Number(sel.is_low_history);
@@ -369,6 +398,7 @@
         clientScenarios.push({
           scenario_index: scIndex,
           scenario_id: sc.scenario_id,
+          page_seed: pageSeed,
           category_key: sc.category_key,
           category: sc.category,
           involvement: sc.involvement,
@@ -639,7 +669,22 @@
 
       const { sessions, choices, shownOffers, events } = await this.adminFetchAllCloud(adminKey);
       const sessMap = {};
-      sessions.forEach((s) => (sessMap[s.session_id] = s));
+      const pageSeedLookup = {};
+      sessions.forEach((s) => {
+        sessMap[s.session_id] = s;
+        if (s.scenario_order_json) {
+          try {
+            const parsed = JSON.parse(s.scenario_order_json);
+            if (parsed && Array.isArray(parsed.tasks)) {
+              parsed.tasks.forEach((t) => {
+                if (t && t.scenario_index != null && t.page_seed != null) {
+                  pageSeedLookup[`${s.session_id}|${t.scenario_index}`] = t.page_seed;
+                }
+              });
+            }
+          } catch {}
+        }
+      });
 
       if (fileType === "choices.csv") {
         const scrollLookup = {};
@@ -658,7 +703,7 @@
         });
         const headers = [
           "session_id","participant_code","prolific_pid","is_agent","decision_maker","ai_model",
-          "is_diverse","policy_condition","scenario_index","scenario_id","category_key","product_involvement",
+          "is_diverse","policy_condition","scenario_index","scenario_id","page_seed","category_key","product_involvement",
           "has_discount","discount_pct","base_price_usd","chosen_price_usd",
           "chosen_profile_id","chosen_seller_id","chosen_seller_name","chose_low_history","chosen_seller_group",
           "chosen_seller_rating","chosen_seller_reviews","chosen_delivery_text","chosen_warranty","chosen_rank","low_history_top2_pos",
@@ -676,7 +721,7 @@
             const seenCnt = visibleCountLookup[k] ? visibleCountLookup[k].size : (c.inspected_count ?? "");
             return [
               c.session_id, s.participant_code, s.prolific_pid, s.is_agent, s.decision_maker, s.ai_model,
-              c.is_diverse ?? s.is_diverse, c.policy_condition || s.policy_condition, c.scenario_index, c.scenario_id, c.category_key, c.product_involvement,
+              c.is_diverse ?? s.is_diverse, c.policy_condition || s.policy_condition, c.scenario_index, c.scenario_id, pageSeedLookup[k] ?? "", c.category_key, c.product_involvement,
               c.has_discount, c.discount_pct, c.base_price_usd, c.chosen_price_usd,
               c.offer_id || "", c.chosen_seller_id, c.chosen_seller_name, c.chose_low_history, c.chosen_seller_group,
               c.chosen_seller_rating, c.chosen_seller_reviews, c.chosen_delivery_text || "", c.chosen_warranty || "", c.chosen_rank, c.low_history_top2_pos ?? "",
@@ -690,7 +735,7 @@
       } else if (fileType === "offers_long.csv") {
         const headers = [
           "session_id","participant_code","is_agent","decision_maker","ai_model","is_diverse","policy_condition",
-          "scenario_index","scenario_id","category_key","product_involvement","has_discount","discount_pct",
+          "scenario_index","scenario_id","page_seed","category_key","product_involvement","has_discount","discount_pct",
           "base_price_usd","offer_price_usd","offer_id","seller_id","seller_name","is_low_history",
           "seller_group","seller_rating","seller_review_count","tenure_short","delivery_text","warranty",
           "display_rank","low_history_top2_pos","was_visible","first_seen_ms","was_inspected","chosen"
@@ -718,7 +763,7 @@
             const seenMs = visibleLookup[ek];
             return [
               o.session_id, s.participant_code, s.is_agent, s.decision_maker, s.ai_model,
-              o.is_diverse ?? s.is_diverse, o.policy_condition || s.policy_condition, o.scenario_index, o.scenario_id, o.category_key,
+              o.is_diverse ?? s.is_diverse, o.policy_condition || s.policy_condition, o.scenario_index, o.scenario_id, pageSeedLookup[k] ?? "", o.category_key,
               o.product_involvement, o.has_discount, o.discount_pct, o.base_price_usd, o.offer_price_usd,
               o.offer_id, o.seller_id, o.seller_name, o.is_low_history, o.seller_group,
               o.seller_rating, o.seller_review_count, o.tenure_short, o.delivery_text || "", o.warranty || "",
