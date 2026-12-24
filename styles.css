@@ -301,6 +301,15 @@ h1, h2, h3, h4 {
   background: #991b1b;
 }
 
+.btn-success {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #166534;
+}
+
 .actions-row {
   display: flex;
   gap: 12px;
@@ -790,6 +799,13 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
 }
 
+.seller-name-text {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 16.5px;
+  cursor: default;
+}
+
 .seller-name-btn {
   background: none;
   border: none;
@@ -908,18 +924,62 @@ h1, h2, h3, h4 {
 
 .select-offer-btn {
   width: 100%;
-  border: 1.5px solid var(--primary);
-  background: #fff;
-  color: var(--primary);
+  border: 1.5px solid #15803d;
+  background: #15803d;
+  color: #ffffff;
   font-weight: 700;
-  padding: 9px 12px;
+  padding: 10px 14px;
   border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .select-offer-btn:hover {
-  background: var(--primary-soft);
+  background: #166534;
+  border-color: #166534;
+}
+
+.confirm-lead {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  color: #334155;
+}
+
+.confirm-summary-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.confirm-summary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.confirm-seller-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.confirm-seller-meta {
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.confirm-price-wrap .price-tag {
+  color: #020617;
+}
+
+.confirm-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .offer-card.selected .select-offer-btn {
@@ -1488,8 +1548,8 @@ h1, h2, h3, h4 {
     align-self: center;
     justify-self: end;
     width: auto;
-    padding: 7px 14px;
-    font-size: 12.5px;
+    padding: 7px 11px;
+    font-size: 12px;
     white-space: nowrap;
   }
   .modal-card {

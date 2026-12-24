@@ -415,7 +415,9 @@
       }
 
       if (
-        (payload.event_type === "offer_detail_opened" || payload.event_type === "seller_profile_opened") &&
+        (payload.event_type === "offer_detail_opened" ||
+          payload.event_type === "seller_profile_opened" ||
+          payload.event_type === "offer_visible") &&
         payload.offer_id
       ) {
         const key = `${payload.session_id}|${payload.scenario_index}`;
@@ -640,6 +642,20 @@
       sessions.forEach((s) => (sessMap[s.session_id] = s));
 
       if (fileType === "choices.csv") {
+        const scrollLookup = {};
+        const visibleCountLookup = {};
+        events.forEach((e) => {
+          const k = `${e.session_id}|${e.scenario_index}`;
+          if (e.event_type === "scroll_depth") {
+            scrollLookup[k] = {
+              max_scroll_depth_pct: e.duration_ms ?? "",
+              max_rank_seen: e.display_rank ?? ""
+            };
+          } else if (e.event_type === "offer_visible" && e.offer_id) {
+            if (!visibleCountLookup[k]) visibleCountLookup[k] = new Set();
+            visibleCountLookup[k].add(e.offer_id);
+          }
+        });
         const headers = [
           "session_id","participant_code","prolific_pid","is_agent","decision_maker","ai_model",
           "is_diverse","policy_condition","scenario_index","scenario_id","category_key","product_involvement",
@@ -647,6 +663,7 @@
           "chosen_profile_id","chosen_seller_id","chosen_seller_name","chose_low_history","chosen_seller_group",
           "chosen_seller_rating","chosen_seller_reviews","chosen_delivery_text","chosen_warranty","chosen_rank","low_history_top2_pos",
           "inspected_count","inspected_low_history","inspected_established",
+          "offers_seen_count","max_rank_seen","max_scroll_depth_pct",
           "decision_time_ms","passed_attention_check","noticed_seller_history",
           "history_influence_rating","noticed_price_diff","created_at"
         ];
@@ -654,6 +671,9 @@
           .filter((c) => sessMap[c.session_id])
           .map((c) => {
             const s = sessMap[c.session_id];
+            const k = `${c.session_id}|${c.scenario_index}`;
+            const scr = scrollLookup[k] || {};
+            const seenCnt = visibleCountLookup[k] ? visibleCountLookup[k].size : (c.inspected_count ?? "");
             return [
               c.session_id, s.participant_code, s.prolific_pid, s.is_agent, s.decision_maker, s.ai_model,
               c.is_diverse ?? s.is_diverse, c.policy_condition || s.policy_condition, c.scenario_index, c.scenario_id, c.category_key, c.product_involvement,
@@ -661,6 +681,7 @@
               c.offer_id || "", c.chosen_seller_id, c.chosen_seller_name, c.chose_low_history, c.chosen_seller_group,
               c.chosen_seller_rating, c.chosen_seller_reviews, c.chosen_delivery_text || "", c.chosen_warranty || "", c.chosen_rank, c.low_history_top2_pos ?? "",
               c.inspected_count, c.inspected_low_history, c.inspected_established,
+              seenCnt, scr.max_rank_seen ?? "", scr.max_scroll_depth_pct ?? "",
               c.decision_time_ms, s.passed_attention_check ?? "", s.noticed_seller_history,
               s.history_influence_rating ?? "", s.noticed_price_diff, c.created_at
             ];
@@ -672,14 +693,20 @@
           "scenario_index","scenario_id","category_key","product_involvement","has_discount","discount_pct",
           "base_price_usd","offer_price_usd","offer_id","seller_id","seller_name","is_low_history",
           "seller_group","seller_rating","seller_review_count","tenure_short","delivery_text","warranty",
-          "display_rank","low_history_top2_pos","was_inspected","chosen"
+          "display_rank","low_history_top2_pos","was_visible","first_seen_ms","was_inspected","chosen"
         ];
         const choiceLookup = {};
         choices.forEach((c) => (choiceLookup[`${c.session_id}|${c.scenario_index}`] = c.offer_id));
         const inspLookup = {};
+        const visibleLookup = {};
         events.forEach((e) => {
+          const ek = `${e.session_id}|${e.scenario_index}|${e.offer_id}`;
           if (e.event_type === "offer_detail_opened" || e.event_type === "seller_profile_opened") {
-            inspLookup[`${e.session_id}|${e.scenario_index}|${e.offer_id}`] = true;
+            inspLookup[ek] = true;
+          } else if (e.event_type === "offer_visible") {
+            if (visibleLookup[ek] === undefined) {
+              visibleLookup[ek] = e.duration_ms ?? 0;
+            }
           }
         });
         const rows = shownOffers
@@ -687,6 +714,8 @@
           .map((o) => {
             const s = sessMap[o.session_id];
             const k = `${o.session_id}|${o.scenario_index}`;
+            const ek = `${k}|${o.offer_id}`;
+            const seenMs = visibleLookup[ek];
             return [
               o.session_id, s.participant_code, s.is_agent, s.decision_maker, s.ai_model,
               o.is_diverse ?? s.is_diverse, o.policy_condition || s.policy_condition, o.scenario_index, o.scenario_id, o.category_key,
@@ -694,7 +723,9 @@
               o.offer_id, o.seller_id, o.seller_name, o.is_low_history, o.seller_group,
               o.seller_rating, o.seller_review_count, o.tenure_short, o.delivery_text || "", o.warranty || "",
               o.display_rank, o.low_history_top2_pos ?? "",
-              inspLookup[`${k}|${o.offer_id}`] ? 1 : 0,
+              seenMs !== undefined ? 1 : 0,
+              seenMs !== undefined ? seenMs : "",
+              inspLookup[ek] ? 1 : 0,
               choiceLookup[k] === o.offer_id ? 1 : 0
             ];
           });

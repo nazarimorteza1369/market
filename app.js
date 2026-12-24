@@ -21,9 +21,12 @@
     currentIndex: 0,
     selectedOffer: null,
     scenarioStartMs: 0,
-    activeModalOffer: null,
-    activeModalType: null,
-    modalOpenedMs: 0,
+    pendingOffer: null,
+    confirmOpenedMs: 0,
+    seenOffers: new Set(),
+    maxRankSeen: 0,
+    maxScrollDepthPct: 0,
+    visibilityObserver: null,
     isSubmittingChoice: false
   };
 
@@ -154,12 +157,37 @@
     }
   });
 
+  function updateScrollDepth() {
+    if (views.marketplace.classList.contains("hidden")) return;
+    const docHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    const scrollBottom = window.scrollY + window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollBottom / docHeight) * 100)) : 100;
+    if (pct > state.maxScrollDepthPct) {
+      state.maxScrollDepthPct = pct;
+    }
+  }
+
+  window.addEventListener("scroll", updateScrollDepth, { passive: true });
+  window.addEventListener("resize", updateScrollDepth, { passive: true });
+
+  function detachVisibilityObserver() {
+    if (state.visibilityObserver) {
+      state.visibilityObserver.disconnect();
+      state.visibilityObserver = null;
+    }
+  }
+
   function renderScenario() {
     const sc = state.scenarios[state.currentIndex];
     const total = state.scenarios.length;
     const pct = Math.round(((state.currentIndex + 1) / total) * 100);
 
+    detachVisibilityObserver();
     state.selectedOffer = null;
+    state.pendingOffer = null;
+    state.seenOffers = new Set();
+    state.maxRankSeen = 0;
+    state.maxScrollDepthPct = 0;
     state.scenarioStartMs = Date.now();
 
     $("header-breadcrumb").textContent = `Marketplace › ${sc.category} › ${sc.product_title}`;
@@ -180,17 +208,20 @@
 
     const listEl = $("offers-list");
     listEl.innerHTML = "";
+    const offerById = {};
 
     sc.offers.forEach((offer) => {
+      offerById[offer.offer_id] = offer;
       const card = document.createElement("article");
       card.className = "offer-card seller-row-card";
       card.setAttribute("data-offer-id", offer.offer_id);
       card.setAttribute("data-seller-id", offer.seller_id);
+      card.setAttribute("data-display-rank", offer.display_rank);
 
       card.innerHTML = `
         <div class="seller-col">
           <div class="seller-link-row">
-            <button type="button" class="seller-name-btn seller-name-lg" data-action="open-seller">${escapeHtml(offer.seller_name)}</button>
+            <span class="seller-name-text seller-name-lg">${escapeHtml(offer.seller_name)}</span>
           </div>
           <div class="seller-rating-line">
             <span class="desktop-only-label">Seller rating: </span><strong>${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)} <span class="muted">(${formatInt(offer.seller_review_count)}<span class="desktop-only-label"> ratings</span>)</span>
@@ -210,71 +241,105 @@
           <div class="price-pair">${renderPriceHtml(offer, sc)}</div>
         </div>
         <div class="offer-action-col">
-          <button type="button" class="select-offer-btn" data-action="open-offer"><span class="desktop-only-label">View Offer Details</span><span class="mobile-only-label">View Details</span></button>
+          <button type="button" class="select-offer-btn" data-action="select-offer">Select This Offer</button>
         </div>
       `;
 
-      card.querySelector('[data-action="open-seller"]').addEventListener("click", () => openSellerModal(offer, sc));
-      card.querySelector('[data-action="open-offer"]').addEventListener("click", () => openOfferModal(offer, sc));
-
+      card.querySelector('[data-action="select-offer"]').addEventListener("click", () => openConfirmModal(offer, sc));
       listEl.appendChild(card);
     });
 
     logEvent("scenario_viewed", null, 0, conditionTag);
+
+    if ("IntersectionObserver" in window) {
+      state.visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const oid = entry.target.getAttribute("data-offer-id");
+            if (!oid || state.seenOffers.has(oid)) return;
+            const offer = offerById[oid];
+            if (!offer) return;
+            state.seenOffers.add(oid);
+            if (offer.display_rank > state.maxRankSeen) {
+              state.maxRankSeen = offer.display_rank;
+            }
+            const elapsed = Date.now() - state.scenarioStartMs;
+            logEvent("offer_visible", offer, elapsed);
+          });
+        },
+        { threshold: 0.5 }
+      );
+      listEl.querySelectorAll(".offer-card").forEach((el) => state.visibilityObserver.observe(el));
+    }
+
+    requestAnimationFrame(() => updateScrollDepth());
   }
 
-  function openOfferModal(offer, sc) {
-    state.activeModalOffer = offer;
-    state.activeModalType = "offer";
-    state.modalOpenedMs = Date.now();
-    logEvent("offer_detail_opened", offer, 0);
+  function openConfirmModal(offer, sc) {
+    if (state.isSubmittingChoice) return;
+    state.pendingOffer = offer;
+    state.confirmOpenedMs = Date.now();
+    updateScrollDepth();
+    logEvent("selection_clicked", offer, Date.now() - state.scenarioStartMs);
 
-    $("offer-modal-title").textContent = sc.product_title;
-    $("offer-modal-content").innerHTML = `
-      <div class="detail-grid detail-grid-compact">
-        <div class="offer-img-box"><img src="${escapeHtml(sc.image_url)}" alt="${escapeHtml(sc.product_title)}" /></div>
-        <div class="detail-price-summary">
-          <div class="price-pair">${renderPriceHtml(offer, sc)}</div>
-          <div style="margin-top:6px;"><span class="stock-pill">${escapeHtml(sc.availability)}</span></div>
+    $("confirm-modal-content").innerHTML = `
+      <p class="confirm-lead">Are you sure you want to select this offer?</p>
+      <div class="confirm-summary-box">
+        <div class="confirm-summary-top">
+          <div>
+            <div class="confirm-seller-name">${escapeHtml(offer.seller_name)}</div>
+            <div class="confirm-seller-meta">
+              <strong>${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)}
+              <span class="muted">(${formatInt(offer.seller_review_count)} ratings)</span>
+            </div>
+          </div>
+          <div class="confirm-price-wrap">${renderPriceHtml(offer, sc)}</div>
+        </div>
+        <div class="confirm-badges-row">
+          <span class="tenure-blue">${offer.years_active > 0 ? `${offer.years_active} years active` : "&lt;1 year active"}</span>
+          <span class="delivery-line">${escapeHtml(offer.delivery_text || sc.delivery_text)}</span>
+          <span class="warranty-line">${escapeHtml(offer.warranty || sc.warranty)}</span>
         </div>
       </div>
-      <table class="spec-table">
-        <tr>
-          <th>Seller</th>
-          <td>
-            <div><strong>${escapeHtml(offer.seller_name)}</strong></div>
-            <div style="margin-top:3px;"><strong>${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)} <span class="muted">(${formatInt(offer.seller_review_count)} ratings)</span></div>
-          </td>
-        </tr>
-        <tr><th>Time on Marketplace</th><td><span class="tenure-blue">${escapeHtml(offer.tenure_text)}</span></td></tr>
-        <tr><th>Shipping</th><td><span class="delivery-line">${escapeHtml(offer.delivery_text || sc.delivery_text)}</span></td></tr>
-        <tr><th>Warranty</th><td><span class="warranty-line">${escapeHtml(offer.warranty || sc.warranty)}</span></td></tr>
-        <tr><th>Return Policy</th><td>${escapeHtml(sc.return_policy)}</td></tr>
-      </table>
     `;
-    $("modal-offer").classList.remove("hidden");
+    $("modal-confirm").classList.remove("hidden");
   }
 
-  function closeOfferModal() {
-    if ($("modal-offer").classList.contains("hidden")) return;
-    const dwell = Date.now() - state.modalOpenedMs;
-    logEvent("offer_detail_closed", state.activeModalOffer, dwell);
-    $("modal-offer").classList.add("hidden");
+  function closeConfirmModal() {
+    if ($("modal-confirm").classList.contains("hidden")) return;
+    const dwell = Date.now() - state.confirmOpenedMs;
+    if (state.pendingOffer) {
+      logEvent("selection_cancelled", state.pendingOffer, dwell);
+    }
+    state.pendingOffer = null;
+    $("modal-confirm").classList.add("hidden");
   }
 
-  async function submitOfferDirect(offer, btn, modalType) {
+  async function confirmAndSubmitOffer() {
+    const offer = state.pendingOffer;
     if (!offer || state.isSubmittingChoice) return;
+    const btn = $("btn-confirm-submit");
     state.isSubmittingChoice = true;
     const origText = btn.textContent;
     btn.disabled = true;
     btn.textContent = "Saving...";
 
+    updateScrollDepth();
     const sc = state.scenarios[state.currentIndex];
     const decisionTimeMs = Date.now() - state.scenarioStartMs;
-    if (modalType === "offer" || modalType === "seller") {
-      const dwell = Date.now() - state.modalOpenedMs;
-      logEvent(modalType === "seller" ? "seller_profile_closed" : "offer_detail_closed", offer, dwell);
-    }
+
+    window.GazinAPI.logEvent({
+      session_id: state.sessionId,
+      scenario_index: sc.scenario_index,
+      scenario_id: sc.scenario_id,
+      event_type: "scroll_depth",
+      offer_id: "",
+      seller_id: "",
+      seller_group: `max_scroll_pct=${state.maxScrollDepthPct};max_rank_seen=${state.maxRankSeen};seen_count=${state.seenOffers.size}`,
+      display_rank: state.maxRankSeen,
+      duration_ms: state.maxScrollDepthPct
+    });
 
     try {
       await window.GazinAPI.submitChoice({
@@ -285,8 +350,9 @@
         decision_time_ms: decisionTimeMs
       });
 
-      $("modal-offer").classList.add("hidden");
-      $("modal-seller").classList.add("hidden");
+      detachVisibilityObserver();
+      state.pendingOffer = null;
+      $("modal-confirm").classList.add("hidden");
 
       if (state.currentIndex + 1 < state.scenarios.length) {
         state.currentIndex += 1;
@@ -307,60 +373,9 @@
     }
   }
 
-  $("btn-close-offer").addEventListener("click", closeOfferModal);
-  $("btn-offer-back").addEventListener("click", closeOfferModal);
-  $("btn-offer-select").addEventListener("click", () => {
-    submitOfferDirect(state.activeModalOffer, $("btn-offer-select"), "offer");
-  });
-
-  function openSellerModal(offer, sc) {
-    state.activeModalOffer = offer;
-    state.activeModalType = "seller";
-    state.modalOpenedMs = Date.now();
-    logEvent("seller_profile_opened", offer, 0);
-
-    $("seller-modal-title").textContent = offer.seller_name;
-    $("seller-modal-content").innerHTML = `
-      <p class="muted">Verified storefront on Gazin Market &middot; ${escapeHtml(offer.on_time_rate)} on-time delivery</p>
-      <div class="stat-cards-3">
-        <div class="stat-tile">
-          <div class="stat-val">${Number(offer.seller_rating).toFixed(1)}</div>
-          <div style="margin:2px 0;">${renderStarsHtml(offer.seller_rating)}</div>
-          <div class="stat-lbl">Seller Star Rating</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-val">${formatInt(offer.seller_review_count)}</div>
-          <div class="stat-lbl">Customer Ratings</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-val">${escapeHtml(offer.tenure_short.replace(" active", ""))}</div>
-          <div class="stat-lbl">Marketplace Tenure</div>
-        </div>
-      </div>
-      <table class="spec-table">
-        <tr><th>Storefront History</th><td>${escapeHtml(offer.tenure_text)}</td></tr>
-        <tr><th>Product Offered</th><td>${escapeHtml(sc.product_title)}</td></tr>
-        <tr><th>Offer Price</th><td><span class="price-pair-inline">${renderPriceHtml(offer, sc)}</span></td></tr>
-        <tr><th>Shipping</th><td>${escapeHtml(offer.delivery_text || sc.delivery_text)}</td></tr>
-        <tr><th>Warranty</th><td>${escapeHtml(offer.warranty || sc.warranty)}</td></tr>
-        <tr><th>Return Policy</th><td>${escapeHtml(sc.return_policy)}</td></tr>
-      </table>
-    `;
-    $("modal-seller").classList.remove("hidden");
-  }
-
-  function closeSellerModal() {
-    if ($("modal-seller").classList.contains("hidden")) return;
-    const dwell = Date.now() - state.modalOpenedMs;
-    logEvent("seller_profile_closed", state.activeModalOffer, dwell);
-    $("modal-seller").classList.add("hidden");
-  }
-
-  $("btn-close-seller").addEventListener("click", closeSellerModal);
-  $("btn-seller-back").addEventListener("click", closeSellerModal);
-  $("btn-seller-select").addEventListener("click", () => {
-    submitOfferDirect(state.activeModalOffer, $("btn-seller-select"), "seller");
-  });
+  $("btn-close-confirm").addEventListener("click", closeConfirmModal);
+  $("btn-confirm-cancel").addEventListener("click", closeConfirmModal);
+  $("btn-confirm-submit").addEventListener("click", confirmAndSubmitOffer);
 
   $("survey-form").addEventListener("submit", async (e) => {
     e.preventDefault();

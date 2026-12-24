@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=12" />
+  <link rel="stylesheet" href="./styles.css?v=13" />
 </head>
 <body>
   <header class="site-header">
@@ -55,7 +55,7 @@
           <ul>
             <li><strong>Identical Product:</strong> Within each task, all ten offers are for the exact same item.</li>
             <li><strong>Seller Information:</strong> Each listing displays the seller's name, star rating, customer rating count, and time active on the marketplace.</li>
-            <li><strong>Detailed Views:</strong> You can click to view full offer details or any seller's profile before deciding.</li>
+            <li><strong>Easy Selection:</strong> Click <strong>Select This Offer</strong> on your preferred seller and confirm your choice to move to the next task.</li>
             <li><strong>No Real Purchases:</strong> No payment details, shipping address, or email are requested.</li>
           </ul>
         </aside>
@@ -116,14 +116,14 @@
           <div class="inst-num">2</div>
           <div>
             <h4>Compare the 10 Sellers</h4>
-            <p>Review each seller's rating, time active, price, delivery speed, and warranty. You may also click <strong>View Offer Details</strong> or a seller's name for more info.</p>
+            <p>Review each seller's rating, review count, time active, delivery speed, warranty, and price directly on the listing cards.</p>
           </div>
         </div>
         <div class="inst-card">
           <div class="inst-num">3</div>
           <div>
             <h4>Select Your Preferred Seller</h4>
-            <p>Click <strong>View Offer Details</strong> on your preferred seller, then click <strong>Select This Offer</strong> inside the details window to save your choice and move directly to the next product.</p>
+            <p>Click the green <strong>Select This Offer</strong> button on your preferred seller, then confirm your selection to save your choice and move to the next product.</p>
           </div>
         </div>
       </div>
@@ -253,38 +253,23 @@
     </section>
   </main>
 
-  <!-- OFFER DETAIL MODAL -->
-  <div id="modal-offer" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="offer-modal-title">
-    <div class="modal-card modal-wide">
+  <!-- CONFIRM SELECTION MODAL -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card">
       <div class="modal-header">
-        <h3 id="offer-modal-title">Offer Details</h3>
-        <button type="button" class="modal-close" id="btn-close-offer" aria-label="Close modal">&times;</button>
+        <h3 id="confirm-modal-title">Confirm Your Selection</h3>
+        <button type="button" class="modal-close" id="btn-close-confirm" aria-label="Close modal">&times;</button>
       </div>
-      <div id="offer-modal-content"></div>
+      <div id="confirm-modal-content"></div>
       <div class="modal-actions">
-        <button type="button" id="btn-offer-back" class="btn btn-secondary">Back to Offers</button>
-        <button type="button" id="btn-offer-select" class="btn btn-primary">Select This Offer</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SELLER PROFILE MODAL -->
-  <div id="modal-seller" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="seller-modal-title">
-    <div class="modal-card modal-wide">
-      <div class="modal-header">
-        <h3 id="seller-modal-title">Seller Profile</h3>
-        <button type="button" class="modal-close" id="btn-close-seller" aria-label="Close modal">&times;</button>
-      </div>
-      <div id="seller-modal-content"></div>
-      <div class="modal-actions">
-        <button type="button" id="btn-seller-back" class="btn btn-secondary">Back to Offers</button>
-        <button type="button" id="btn-seller-select" class="btn btn-primary">Select Offer from This Seller</button>
+        <button type="button" id="btn-confirm-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="btn-confirm-submit" class="btn btn-success">Confirm Selection</button>
       </div>
     </div>
   </div>
 
   <script src="./config.js"></script>
-  <script src="./api_client.js?v=9"></script>
-  <script src="./app.js?v=11"></script>
+  <script src="./api_client.js?v=10"></script>
+  <script src="./app.js?v=12"></script>
 </body>
 </html>
