@@ -170,19 +170,7 @@
 
       <form id="survey-form" class="form-stack">
         <div class="form-field">
-          <label for="attention-check">1. To verify careful reading, please select <strong>"Strongly Disagree"</strong> for this item. <span class="req">*</span></label>
-          <select id="attention-check" class="text-input" required>
-            <option value="">Select an option...</option>
-            <option value="strongly_agree">Strongly Agree</option>
-            <option value="agree">Agree</option>
-            <option value="neutral">Neutral</option>
-            <option value="disagree">Disagree</option>
-            <option value="strongly_disagree">Strongly Disagree</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="noticed-history">2. Did you notice differences in sellers' transaction history (number of customer ratings and time active on the marketplace)? <span class="req">*</span></label>
+          <label for="noticed-history">1. Did you notice differences in sellers' transaction history (number of customer ratings and time active on the marketplace)? <span class="req">*</span></label>
           <select id="noticed-history" class="text-input" required>
             <option value="">Select an option...</option>
             <option value="yes_clearly">Yes, I clearly noticed differences in seller rating counts / tenure</option>
@@ -192,7 +180,7 @@
         </div>
 
         <div class="form-field">
-          <label for="history-influence">3. How much did a seller's transaction history (number of ratings / time active) influence your choices? (1 = Not at all, 7 = Very strongly) <span class="req">*</span></label>
+          <label for="history-influence">2. How much did a seller's transaction history (number of ratings / time active) influence your choices? (1 = Not at all, 7 = Very strongly) <span class="req">*</span></label>
           <select id="history-influence" class="text-input" required>
             <option value="">Select rating (1–7)...</option>
             <option value="1">1 — Not at all</option>
@@ -206,23 +194,20 @@
         </div>
 
         <div class="form-field">
-          <label for="noticed-price">4. Did all offers for a product have the same price? <span class="req">*</span></label>
-          <select id="noticed-price" class="text-input" required>
+          <label for="attention-check">3. To verify careful reading, please select <strong>"Strongly Disagree"</strong> for this item. <span class="req">*</span></label>
+          <select id="attention-check" class="text-input" required>
             <option value="">Select an option...</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-            <option value="unsure">I don't know</option>
+            <option value="strongly_agree">Strongly Agree</option>
+            <option value="agree">Agree</option>
+            <option value="neutral">Neutral</option>
+            <option value="disagree">Disagree</option>
+            <option value="strongly_disagree">Strongly Disagree</option>
           </select>
-        </div>
-
-        <div class="form-field">
-          <label for="decision-rationale">5. Briefly, what guided your seller choices across the four tasks? <span class="muted">(optional)</span></label>
-          <textarea id="decision-rationale" class="text-input" rows="3" placeholder="e.g., price, seller review count, listing position, star rating..."></textarea>
         </div>
 
         <div class="two-col-fields">
           <div class="form-field">
-            <label for="age-group">6. Age Group <span class="req">*</span></label>
+            <label for="age-group">4. Age Group <span class="req">*</span></label>
             <select id="age-group" class="text-input" required>
               <option value="">Select...</option>
               <option value="18-24">18–24</option>
@@ -234,7 +219,7 @@
             </select>
           </div>
           <div class="form-field">
-            <label for="shopping-freq">7. How often do you shop online? <span class="req">*</span></label>
+            <label for="shopping-freq">5. How often do you shop online? <span class="req">*</span></label>
             <select id="shopping-freq" class="text-input" required>
               <option value="">Select...</option>
               <option value="weekly">Weekly or more</option>
@@ -300,6 +285,6 @@
 
   <script src="./config.js"></script>
   <script src="./api_client.js?v=9"></script>
-  <script src="./app.js?v=10"></script>
+  <script src="./app.js?v=11"></script>
 </body>
 </html>
