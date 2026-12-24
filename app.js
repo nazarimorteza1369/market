@@ -10,6 +10,7 @@
   const aiModel = (params.get("model") || (isAgent ? "unspecified-agent" : "")).trim();
   const runId = (params.get("run_id") || "").trim();
   const policyOverride = (params.get("policy") || "").trim().toLowerCase();
+  const patternOverride = (params.get("pattern") || "").trim().toUpperCase();
   const forceSurvey = params.get("survey") === "1";
 
   const state = {
@@ -123,7 +124,8 @@
         study_id: studyId,
         decision_maker: decisionMaker,
         ai_model: aiModel,
-        policy_override: policyOverride
+        policy_override: policyOverride,
+        pattern_override: patternOverride
       });
       state.sessionId = data.session_id;
       state.participantCode = data.participant_code;

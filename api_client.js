@@ -31,7 +31,7 @@
     return a;
   }
 
-  function select4StratifiedScenarios(allScenarios, policyOverride) {
+  function select4StratifiedScenarios(allScenarios, policyOverride, blockPattern) {
     const byKey = {};
     const cats = [];
     allScenarios.forEach((sc) => {
@@ -48,25 +48,33 @@
       byKey[`${shuffledCats[3]}|high`]
     ]);
 
-    // Balanced & orthogonal 2x2 within-subjects assignment:
-    // - 1 low-price + 1 high-price get No Discount (0); 1 low-price + 1 high-price get Discount (1).
-    // - Within each discount level, 1 gets Popularity (0) and 1 gets Diversity (1), randomly assigned.
-    // - Final presentation order of all 4 tasks is shuffled.
-    const noDiscPols =
-      policyOverride === "popularity" || policyOverride === "diversity"
-        ? [policyOverride, policyOverride]
-        : shuffle(["popularity", "diversity"]);
-    const discPols =
-      policyOverride === "popularity" || policyOverride === "diversity"
-        ? [policyOverride, policyOverride]
-        : shuffle(["popularity", "diversity"]);
+    if (policyOverride === "popularity" || policyOverride === "diversity") {
+      const isDiv = policyOverride === "diversity" ? 1 : 0;
+      return shuffle([
+        { sc: highScenarios[0], policyCondition: policyOverride, isDiverse: isDiv, hasDiscount: 0 },
+        { sc: highScenarios[1], policyCondition: policyOverride, isDiverse: isDiv, hasDiscount: 1 },
+        { sc: lowScenarios[0], policyCondition: policyOverride, isDiverse: isDiv, hasDiscount: 0 },
+        { sc: lowScenarios[1], policyCondition: policyOverride, isDiverse: isDiv, hasDiscount: 1 }
+      ]);
+    }
 
-    const pairs = [
-      { sc: lowScenarios[0], policyCondition: noDiscPols[0], isDiverse: noDiscPols[0] === "diversity" ? 1 : 0, hasDiscount: 0 },
-      { sc: highScenarios[0], policyCondition: noDiscPols[1], isDiverse: noDiscPols[1] === "diversity" ? 1 : 0, hasDiscount: 0 },
-      { sc: lowScenarios[1], policyCondition: discPols[0], isDiverse: discPols[0] === "diversity" ? 1 : 0, hasDiscount: 1 },
-      { sc: highScenarios[1], policyCondition: discPols[1], isDiverse: discPols[1] === "diversity" ? 1 : 0, hasDiscount: 1 }
-    ];
+    // Counterbalanced 2x2 Block Design (Pattern A vs Pattern B):
+    // Pattern A: High -> {Base (0,0), Policy+Discount (1,1)} | Low -> {Discount Only (0,1), Policy Only (1,0)}
+    // Pattern B: High -> {Discount Only (0,1), Policy Only (1,0)} | Low -> {Base (0,0), Policy+Discount (1,1)}
+    const isB = String(blockPattern || "A").toUpperCase() === "B";
+    const pairs = isB
+      ? [
+          { sc: highScenarios[0], policyCondition: "popularity", isDiverse: 0, hasDiscount: 1 },
+          { sc: highScenarios[1], policyCondition: "diversity", isDiverse: 1, hasDiscount: 0 },
+          { sc: lowScenarios[0], policyCondition: "popularity", isDiverse: 0, hasDiscount: 0 },
+          { sc: lowScenarios[1], policyCondition: "diversity", isDiverse: 1, hasDiscount: 1 }
+        ]
+      : [
+          { sc: highScenarios[0], policyCondition: "popularity", isDiverse: 0, hasDiscount: 0 },
+          { sc: highScenarios[1], policyCondition: "diversity", isDiverse: 1, hasDiscount: 1 },
+          { sc: lowScenarios[0], policyCondition: "popularity", isDiverse: 0, hasDiscount: 1 },
+          { sc: lowScenarios[1], policyCondition: "diversity", isDiverse: 1, hasDiscount: 0 }
+        ];
 
     return shuffle(pairs);
   }
@@ -251,18 +259,39 @@
         (isAgent ? `AGENT-${sessionId.slice(0, 6).toUpperCase()}` : `H-${sessionId.slice(0, 6).toUpperCase()}`);
 
       const polOverride = (payload.policy_override || "").trim().toLowerCase();
+      const patOverride = (payload.pattern_override || "").trim().toUpperCase();
+      let blockPattern = patOverride === "A" || patOverride === "B" ? patOverride : "";
+      if (!blockPattern) {
+        try {
+          let filter = `sessions?select=session_id&decision_maker=eq.${encodeURIComponent(dm)}`;
+          if (dm === "agent") {
+            filter += `&ai_model=eq.${encodeURIComponent(aiModel)}`;
+          }
+          const existing = await supaReq(filter, "GET", SUPABASE_ANON_KEY);
+          const count = Array.isArray(existing) ? existing.length : 0;
+          blockPattern = count % 2 === 0 ? "A" : "B";
+        } catch {
+          blockPattern = Math.random() < 0.5 ? "A" : "B";
+        }
+      }
+
       const sessionPolicy =
         polOverride === "popularity" || polOverride === "diversity"
           ? polOverride
-          : "within_alternating";
+          : `within_block_${blockPattern}`;
       const sessionIsDiverse = sessionPolicy === "diversity" ? 1 : 0;
 
-      const selectedPairs = select4StratifiedScenarios(studyData.scenarios, polOverride);
-      const scenarioOrder = selectedPairs.map((p) => ({
-        scenario_id: p.sc.scenario_id,
-        policy_condition: p.policyCondition,
-        has_discount: p.hasDiscount
-      }));
+      const selectedPairs = select4StratifiedScenarios(studyData.scenarios, polOverride, blockPattern);
+      const scenarioOrder = {
+        pattern: blockPattern,
+        tasks: selectedPairs.map((p, idx) => ({
+          scenario_index: idx + 1,
+          scenario_id: p.sc.scenario_id,
+          involvement: p.sc.involvement,
+          policy_condition: p.policyCondition,
+          has_discount: p.hasDiscount
+        }))
+      };
 
       await supaReq("sessions", "POST", SUPABASE_ANON_KEY, {
         session_id: sessionId,
