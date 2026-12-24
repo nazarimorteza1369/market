@@ -552,15 +552,15 @@ h1, h2, h3, h4 {
   margin-bottom: 0;
 }
 
-/* Seller Row Card (Compact 3-Column Comparison) */
+/* Seller Row Card (Desktop 4-Column Comparison with Isolated Price Column) */
 .offer-card {
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: var(--radius);
   padding: 14px 20px;
   display: grid;
-  grid-template-columns: 1.1fr 1.3fr 196px;
-  gap: 18px;
+  grid-template-columns: minmax(240px, 1.05fr) minmax(280px, 1.25fr) 150px 180px;
+  gap: 16px;
   align-items: center;
   box-shadow: var(--shadow);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
@@ -581,13 +581,43 @@ h1, h2, h3, h4 {
   text-decoration: underline;
 }
 
+.terms-col {
+  display: flex;
+  align-items: center;
+  border-left: 1px solid #eef2f6;
+  padding-left: 16px;
+}
+
 .price-col {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  border-left: 1px solid #eef2f6;
-  padding-left: 20px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  border-left: 1px solid #e2e8f0;
+  padding-left: 18px;
+}
+
+.price-col-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  line-height: 1;
+}
+
+.offer-card .price-col .price-tag {
+  color: #020617;
+}
+
+.offer-card .price-col .price-whole {
+  font-size: 29px;
+}
+
+.offer-card .price-col .price-currency,
+.offer-card .price-col .price-cents {
+  font-size: 14.5px;
 }
 
 .badges-inline {
@@ -1259,12 +1289,14 @@ h1, h2, h3, h4 {
   .offer-card {
     grid-template-columns: 1fr;
   }
+  .terms-col,
   .price-col,
   .offer-action-col {
     border-left: none;
     border-top: 1px solid #eef2f6;
     padding-left: 0;
     padding-top: 12px;
+    align-items: flex-start;
   }
   .two-col-fields,
   .stat-cards-3 {
@@ -1371,9 +1403,21 @@ h1, h2, h3, h4 {
     align-items: center;
   }
   .offer-card .seller-col,
+  .offer-card .terms-col,
   .offer-card .price-col,
   .offer-card .offer-action-col {
     display: contents;
+  }
+  .offer-card .price-col .price-tag {
+    color: #0f172a;
+  }
+  .offer-card .price-col .price-whole {
+    font-size: 20px;
+  }
+  .offer-card .price-col .price-currency,
+  .offer-card .price-col .price-cents {
+    font-size: 11.5px;
+    margin-top: 1px;
   }
   .offer-card .seller-link-row {
     grid-area: name;

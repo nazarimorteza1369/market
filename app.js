@@ -188,12 +188,15 @@
             ${offer.years_active > 0 ? `${offer.years_active} years active` : "&lt;1 year active"}
           </div>
         </div>
-        <div class="price-col">
-          <div class="price-pair">${renderPriceHtml(offer, sc)}</div>
+        <div class="terms-col">
           <div class="badges-inline">
             <div class="delivery-line">${escapeHtml(offer.delivery_text || sc.delivery_text)}</div>
             <div class="warranty-line">${escapeHtml(offer.warranty || sc.warranty)}</div>
           </div>
+        </div>
+        <div class="price-col">
+          <div class="price-col-label desktop-only-label">PRICE</div>
+          <div class="price-pair">${renderPriceHtml(offer, sc)}</div>
         </div>
         <div class="offer-action-col">
           <button type="button" class="select-offer-btn" data-action="open-offer"><span class="desktop-only-label">View Offer Details</span><span class="mobile-only-label">View Details</span></button>
