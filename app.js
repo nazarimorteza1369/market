@@ -243,7 +243,7 @@
             <span class="seller-name-text seller-name-lg">${escapeHtml(offer.seller_name)}</span>
           </div>
           <div class="seller-rating-line">
-            <span class="desktop-only-label">Seller rating: </span><strong>${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)} <span class="muted">(${formatInt(offer.seller_review_count)}<span class="desktop-only-label"> ratings</span>)</span>
+            <span class="desktop-only-label">Seller rating: </span><strong class="rating-score">${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)} <span class="rating-count">(${formatInt(offer.seller_review_count)}<span class="desktop-only-label"> ratings</span>)</span>
           </div>
         </div>
         <div class="terms-col">
@@ -309,8 +309,8 @@
           <div>
             <div class="confirm-seller-name">${escapeHtml(offer.seller_name)}</div>
             <div class="confirm-seller-meta">
-              <strong>${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)}
-              <span class="muted">(${formatInt(offer.seller_review_count)} ratings)</span>
+              <strong class="rating-score">${Number(offer.seller_rating).toFixed(1)}</strong> ${renderStarsHtml(offer.seller_rating)}
+              <span class="rating-count">(${formatInt(offer.seller_review_count)} ratings)</span>
             </div>
           </div>
           <div class="confirm-price-wrap">${renderPriceHtml(offer, sc)}</div>
