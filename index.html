@@ -74,7 +74,7 @@
       <div class="consent-box">
         <p><strong>Purpose of Study:</strong> This academic research examines how shoppers evaluate online marketplace listings and choose among different sellers.</p>
         <p><strong>Simulation Notice:</strong> Gazin Market is a simulated research storefront. No real transaction, payment, or shipment occurs.</p>
-        <p><strong>Confidentiality &amp; Voluntary Participation:</strong> We record your product selections, click/view interactions, response times, and brief post-task responses anonymously for academic analysis. We do not collect names, emails, or financial information. Your participation is completely voluntary, and you may exit at any time prior to final submission.</p>
+        <p><strong>Confidentiality &amp; Voluntary Participation:</strong> We record your selections, scrolling behavior, response times, and post-study responses under a pseudonymous ID for academic analysis. We do not collect names, emails, or financial information. Your participation is completely voluntary, and you may exit at any time prior to final submission.</p>
       </div>
 
       <form id="consent-form" class="form-stack">
@@ -115,8 +115,8 @@
         <div class="inst-card">
           <div class="inst-num">2</div>
           <div>
-            <h4>Compare the 10 Sellers</h4>
-            <p>Review each seller's rating, review count, time active, delivery speed, warranty, and price directly on the listing cards.</p>
+            <h4>Compare the Offers</h4>
+            <p>Review the offers as you normally would when shopping online.</p>
           </div>
         </div>
         <div class="inst-card">
@@ -194,7 +194,17 @@
         </div>
 
         <div class="form-field">
-          <label for="attention-check">3. To verify careful reading, please select <strong>"Strongly Disagree"</strong> for this item. <span class="req">*</span></label>
+          <label for="noticed-price">3. For each product, did all sellers charge the same price? <span class="req">*</span></label>
+          <select id="noticed-price" class="text-input" required>
+            <option value="">Select an option...</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unsure">Not sure</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="attention-check">4. To verify careful reading, please select <strong>"Strongly Disagree"</strong> for this item. <span class="req">*</span></label>
           <select id="attention-check" class="text-input" required>
             <option value="">Select an option...</option>
             <option value="strongly_agree">Strongly Agree</option>
@@ -207,7 +217,7 @@
 
         <div class="two-col-fields">
           <div class="form-field">
-            <label for="age-group">4. Age Group <span class="req">*</span></label>
+            <label for="age-group">5. Age Group <span class="req">*</span></label>
             <select id="age-group" class="text-input" required>
               <option value="">Select...</option>
               <option value="18-24">18–24</option>
@@ -219,7 +229,7 @@
             </select>
           </div>
           <div class="form-field">
-            <label for="shopping-freq">5. How often do you shop online? <span class="req">*</span></label>
+            <label for="shopping-freq">6. How often do you shop online? <span class="req">*</span></label>
             <select id="shopping-freq" class="text-input" required>
               <option value="">Select...</option>
               <option value="weekly">Weekly or more</option>
@@ -269,7 +279,7 @@
   </div>
 
   <script src="./config.js"></script>
-  <script src="./api_client.js?v=11"></script>
+  <script src="./api_client.js?v=12"></script>
   <script src="./app.js?v=13"></script>
 </body>
 </html>

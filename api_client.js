@@ -100,7 +100,7 @@
   }
 
   const RATING_POOL = [4.4, 4.5, 4.6, 4.7, 4.8];
-  const DELIVERY_POOL = ["1–2 Day Delivery", "2–3 Day Delivery", "3–5 Day Delivery"];
+  const DELIVERY_POOL = ["Free 1–2 Day Delivery", "Free 2–3 Day Delivery", "Free 3–5 Day Delivery"];
   const WARRANTY_POOL = ["12-Month Seller Warranty", "18-Month Seller Warranty"];
 
   function buildBalancedDelivery5(rng) {
@@ -275,7 +275,7 @@
         return postLocalJson("/api/session/start", payload);
       }
 
-      const studyRes = await fetch("./scenarios_data.json?v=4");
+      const studyRes = await fetch("./scenarios_data.json?v=5");
       if (!studyRes.ok) throw new Error("Failed to load scenarios_data.json");
       const studyData = await studyRes.json();
 
