@@ -67,17 +67,24 @@
           : s.passed_attention_check === 0
           ? "Failed"
           : "Pending";
+      const rawPrice = s.noticed_price_diff != null ? String(s.noticed_price_diff).trim() : "";
       const priceBadge =
         s.decision_maker === "agent"
           ? "N/A"
-          : s.noticed_price_diff === "no"
+          : rawPrice === "2"
+          ? "2 (Exact)"
+          : rawPrice === "1" || rawPrice === "3" || rawPrice === "4"
+          ? `${rawPrice} (Noticed)`
+          : rawPrice === "0"
+          ? "0 (Missed)"
+          : rawPrice === "unsure"
+          ? "Not sure"
+          : rawPrice === "no"
           ? "No (Noticed)"
-          : s.noticed_price_diff === "yes"
+          : rawPrice === "yes"
           ? "Yes (Missed)"
-          : s.noticed_price_diff === "unsure"
-          ? "Unsure"
-          : s.noticed_price_diff
-          ? escapeHtml(s.noticed_price_diff)
+          : rawPrice
+          ? escapeHtml(rawPrice)
           : "Pending";
       tr.innerHTML = `
         <td><code>${escapeHtml(s.participant_code)}</code></td>

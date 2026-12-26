@@ -424,6 +424,66 @@ h1, h2, h3, h4 {
   padding: 10px 12px;
 }
 
+/* 4-Product Visual Recap above Price Check Question */
+.survey-products-recap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.recap-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+}
+
+.recap-num {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.recap-img-wrap {
+  width: 56px;
+  height: 56px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+
+.recap-img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.recap-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.3;
+}
+
 .checkbox-row {
   display: flex;
   align-items: flex-start;
@@ -1659,5 +1719,16 @@ h1, h2, h3, h4 {
   }
   .scale-anchors {
     max-width: 100%;
+  }
+  .survey-products-recap {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .recap-img-wrap {
+    width: 46px;
+    height: 46px;
+  }
+  .recap-title {
+    font-size: 11px;
   }
 }

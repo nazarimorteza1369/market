@@ -41,6 +41,24 @@
     complete: $("view-complete")
   };
 
+  function renderSurveyProductsRecap() {
+    const recapEl = $("survey-products-recap");
+    if (!recapEl) return;
+    recapEl.innerHTML = "";
+    state.scenarios.forEach((sc, idx) => {
+      const item = document.createElement("div");
+      item.className = "recap-product-card";
+      item.innerHTML = `
+        <span class="recap-num">${idx + 1}</span>
+        <div class="recap-img-wrap">
+          <img src="${escapeHtml(sc.image_url)}" alt="${escapeHtml(sc.product_title)}" />
+        </div>
+        <div class="recap-title">${escapeHtml(sc.product_title)}</div>
+      `;
+      recapEl.appendChild(item);
+    });
+  }
+
   function showView(name) {
     Object.keys(views).forEach((k) => {
       views[k].classList.toggle("hidden", k !== name);
@@ -48,6 +66,7 @@
     appRoot.setAttribute("data-study-status", name);
     if (name === "survey") {
       $("header-breadcrumb").textContent = "Marketplace › Post-Study Questionnaire";
+      renderSurveyProductsRecap();
     } else if (name === "complete") {
       $("header-breadcrumb").textContent = "Marketplace › Study Completed";
     }

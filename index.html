@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=15" />
+  <link rel="stylesheet" href="./styles.css?v=16" />
 </head>
 <body>
   <header class="site-header">
@@ -198,11 +198,15 @@
         </div>
 
         <div class="form-field">
-          <label>3. For each product, did all sellers charge the same price? <span class="req">*</span></label>
+          <div id="survey-products-recap" class="survey-products-recap" aria-label="The four products you shopped for"></div>
+          <label>3. Think back over all four products you shopped for. In how many of them did some sellers charge less than others? <span class="req">*</span></label>
           <input type="hidden" id="noticed-price" value="" required />
-          <div class="choice-group" data-target="noticed-price" role="radiogroup" aria-label="Did all sellers charge the same price">
-            <button type="button" class="choice-btn" data-value="yes" aria-pressed="false">Yes</button>
-            <button type="button" class="choice-btn" data-value="no" aria-pressed="false">No</button>
+          <div class="choice-group" data-target="noticed-price" role="radiogroup" aria-label="Number of products where some sellers charged less than others">
+            <button type="button" class="choice-btn" data-value="0" aria-pressed="false">0</button>
+            <button type="button" class="choice-btn" data-value="1" aria-pressed="false">1</button>
+            <button type="button" class="choice-btn" data-value="2" aria-pressed="false">2</button>
+            <button type="button" class="choice-btn" data-value="3" aria-pressed="false">3</button>
+            <button type="button" class="choice-btn" data-value="4" aria-pressed="false">4</button>
             <button type="button" class="choice-btn" data-value="unsure" aria-pressed="false">Not sure</button>
           </div>
         </div>
@@ -282,7 +286,7 @@
   </div>
 
   <script src="./config.js"></script>
-  <script src="./api_client.js?v=12"></script>
-  <script src="./app.js?v=14"></script>
+  <script src="./api_client.js?v=13"></script>
+  <script src="./app.js?v=15"></script>
 </body>
 </html>

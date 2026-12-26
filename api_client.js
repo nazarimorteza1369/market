@@ -597,12 +597,13 @@
         attRows.length > 0
           ? Number((attRows.reduce((acc, r) => acc + r.passed_attention_check, 0) / attRows.length).toFixed(4))
           : null;
-      const priceRows = completed.filter((s) => s.is_agent === 0 && s.noticed_price_diff);
+      const priceRows = completed.filter((s) => s.is_agent === 0 && s.noticed_price_diff !== null && s.noticed_price_diff !== undefined && String(s.noticed_price_diff).trim() !== "");
+      const noticedSet = new Set(["1", "2", "3", "4", "no", "yes_clearly", "yes_somewhat"]);
       const priceCheckRate =
         priceRows.length > 0
           ? Number(
               (
-                priceRows.filter((r) => r.noticed_price_diff === "no" || r.noticed_price_diff === "yes_clearly" || r.noticed_price_diff === "yes_somewhat").length /
+                priceRows.filter((r) => noticedSet.has(String(r.noticed_price_diff).trim())).length /
                 priceRows.length
               ).toFixed(4)
             )
