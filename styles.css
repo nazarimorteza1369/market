@@ -360,6 +360,70 @@ h1, h2, h3, h4 {
   border-color: var(--primary);
 }
 
+/* Direct Clickable Choice Buttons (Post-Study Questionnaire) */
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.choice-btn {
+  appearance: none;
+  background: #ffffff;
+  color: var(--text);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.choice-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.choice-btn.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 107, 110, 0.24);
+}
+
+.choice-group-scale {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(42px, 56px));
+  gap: 8px;
+}
+
+.choice-group-scale .choice-btn {
+  padding: 10px 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.scale-anchors {
+  display: flex;
+  justify-content: space-between;
+  max-width: 440px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.form-field.field-missing {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
 .checkbox-row {
   display: flex;
   align-items: flex-start;
@@ -1584,5 +1648,16 @@ h1, h2, h3, h4 {
   }
   .modal-actions {
     margin-top: 14px;
+  }
+  .choice-group-scale {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .choice-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .scale-anchors {
+    max-width: 100%;
   }
 }

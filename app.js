@@ -377,10 +377,53 @@
   $("btn-confirm-cancel").addEventListener("click", closeConfirmModal);
   $("btn-confirm-submit").addEventListener("click", confirmAndSubmitOffer);
 
+  document.querySelectorAll(".choice-group[data-target]").forEach((group) => {
+    const targetId = group.getAttribute("data-target");
+    const buttons = Array.from(group.querySelectorAll(".choice-btn"));
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = $(targetId);
+        if (input) input.value = btn.getAttribute("data-value") || "";
+        buttons.forEach((b) => {
+          const isSel = b === btn;
+          b.classList.toggle("selected", isSel);
+          b.setAttribute("aria-pressed", isSel ? "true" : "false");
+        });
+        const field = group.closest(".form-field");
+        if (field) field.classList.remove("field-missing");
+        $("survey-error").classList.add("hidden");
+      });
+    });
+  });
+
   $("survey-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const errBox = $("survey-error");
     errBox.classList.add("hidden");
+
+    const requiredIds = [
+      "noticed-history",
+      "history-influence",
+      "noticed-price",
+      "attention-check",
+      "age-group",
+      "shopping-freq"
+    ];
+    let firstMissingField = null;
+    requiredIds.forEach((id) => {
+      const inp = $(id);
+      const field = inp ? inp.closest(".form-field") : null;
+      const missing = !inp || !inp.value.trim();
+      if (field) field.classList.toggle("field-missing", missing);
+      if (missing && !firstMissingField) firstMissingField = field;
+    });
+    if (firstMissingField) {
+      errBox.textContent = "Please answer all required questions before submitting.";
+      errBox.classList.remove("hidden");
+      firstMissingField.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
     const btn = $("btn-submit-survey");
     btn.disabled = true;
     btn.textContent = "Submitting...";

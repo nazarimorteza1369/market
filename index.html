@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=14" />
+  <link rel="stylesheet" href="./styles.css?v=15" />
 </head>
 <body>
   <header class="site-header">
@@ -168,75 +168,78 @@
       <h2>Post-Study Questionnaire</h2>
       <p class="muted">Please answer these brief questions to complete the study.</p>
 
-      <form id="survey-form" class="form-stack">
+      <form id="survey-form" class="form-stack" novalidate>
         <div class="form-field">
-          <label for="noticed-history">1. Did you notice differences in sellers' transaction history (number of customer ratings and time active on the marketplace)? <span class="req">*</span></label>
-          <select id="noticed-history" class="text-input" required>
-            <option value="">Select an option...</option>
-            <option value="yes_clearly">Yes, I clearly noticed differences in seller rating counts / tenure</option>
-            <option value="yes_somewhat">Yes, I somewhat noticed</option>
-            <option value="no">No, I did not notice</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="history-influence">2. How much did a seller's transaction history (number of ratings / time active) influence your choices? (1 = Not at all, 7 = Very strongly) <span class="req">*</span></label>
-          <select id="history-influence" class="text-input" required>
-            <option value="">Select rating (1–7)...</option>
-            <option value="1">1 — Not at all</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4 — Moderately</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-            <option value="7">7 — Very strongly</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="noticed-price">3. For each product, did all sellers charge the same price? <span class="req">*</span></label>
-          <select id="noticed-price" class="text-input" required>
-            <option value="">Select an option...</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-            <option value="unsure">Not sure</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="attention-check">4. To verify careful reading, please select <strong>"Strongly Disagree"</strong> for this item. <span class="req">*</span></label>
-          <select id="attention-check" class="text-input" required>
-            <option value="">Select an option...</option>
-            <option value="strongly_agree">Strongly Agree</option>
-            <option value="agree">Agree</option>
-            <option value="neutral">Neutral</option>
-            <option value="disagree">Disagree</option>
-            <option value="strongly_disagree">Strongly Disagree</option>
-          </select>
-        </div>
-
-        <div class="two-col-fields">
-          <div class="form-field">
-            <label for="age-group">5. Age Group <span class="req">*</span></label>
-            <select id="age-group" class="text-input" required>
-              <option value="">Select...</option>
-              <option value="18-24">18–24</option>
-              <option value="25-34">25–34</option>
-              <option value="35-44">35–44</option>
-              <option value="45-54">45–54</option>
-              <option value="55+">55 or older</option>
-              <option value="prefer_not">Prefer not to say</option>
-            </select>
+          <label>1. Did you notice differences in sellers' transaction history (number of customer ratings and time active on the marketplace)? <span class="req">*</span></label>
+          <input type="hidden" id="noticed-history" value="" required />
+          <div class="choice-group" data-target="noticed-history" role="radiogroup" aria-label="Noticed seller history differences">
+            <button type="button" class="choice-btn" data-value="yes" aria-pressed="false">Yes</button>
+            <button type="button" class="choice-btn" data-value="no" aria-pressed="false">No</button>
+            <button type="button" class="choice-btn" data-value="unsure" aria-pressed="false">Not sure</button>
           </div>
-          <div class="form-field">
-            <label for="shopping-freq">6. How often do you shop online? <span class="req">*</span></label>
-            <select id="shopping-freq" class="text-input" required>
-              <option value="">Select...</option>
-              <option value="weekly">Weekly or more</option>
-              <option value="monthly">A few times a month</option>
-              <option value="occasionally">Every few months</option>
-              <option value="rarely">Rarely</option>
-            </select>
+        </div>
+
+        <div class="form-field">
+          <label>2. How much did a seller's transaction history (number of ratings / time active) influence your choices? <span class="req">*</span></label>
+          <input type="hidden" id="history-influence" value="" required />
+          <div class="choice-group choice-group-scale" data-target="history-influence" role="radiogroup" aria-label="Seller history influence 1 to 7">
+            <button type="button" class="choice-btn" data-value="1" aria-pressed="false">1</button>
+            <button type="button" class="choice-btn" data-value="2" aria-pressed="false">2</button>
+            <button type="button" class="choice-btn" data-value="3" aria-pressed="false">3</button>
+            <button type="button" class="choice-btn" data-value="4" aria-pressed="false">4</button>
+            <button type="button" class="choice-btn" data-value="5" aria-pressed="false">5</button>
+            <button type="button" class="choice-btn" data-value="6" aria-pressed="false">6</button>
+            <button type="button" class="choice-btn" data-value="7" aria-pressed="false">7</button>
+          </div>
+          <div class="scale-anchors">
+            <span>1 — Not at all</span>
+            <span>7 — Very strongly</span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>3. For each product, did all sellers charge the same price? <span class="req">*</span></label>
+          <input type="hidden" id="noticed-price" value="" required />
+          <div class="choice-group" data-target="noticed-price" role="radiogroup" aria-label="Did all sellers charge the same price">
+            <button type="button" class="choice-btn" data-value="yes" aria-pressed="false">Yes</button>
+            <button type="button" class="choice-btn" data-value="no" aria-pressed="false">No</button>
+            <button type="button" class="choice-btn" data-value="unsure" aria-pressed="false">Not sure</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>4. To verify careful reading, please select <strong>"Strongly Disagree"</strong> for this item. <span class="req">*</span></label>
+          <input type="hidden" id="attention-check" value="" required />
+          <div class="choice-group" data-target="attention-check" role="radiogroup" aria-label="Attention check">
+            <button type="button" class="choice-btn" data-value="strongly_agree" aria-pressed="false">Strongly Agree</button>
+            <button type="button" class="choice-btn" data-value="agree" aria-pressed="false">Agree</button>
+            <button type="button" class="choice-btn" data-value="neutral" aria-pressed="false">Neutral</button>
+            <button type="button" class="choice-btn" data-value="disagree" aria-pressed="false">Disagree</button>
+            <button type="button" class="choice-btn" data-value="strongly_disagree" aria-pressed="false">Strongly Disagree</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>5. Age Group <span class="req">*</span></label>
+          <input type="hidden" id="age-group" value="" required />
+          <div class="choice-group" data-target="age-group" role="radiogroup" aria-label="Age group">
+            <button type="button" class="choice-btn" data-value="18-24" aria-pressed="false">18–24</button>
+            <button type="button" class="choice-btn" data-value="25-34" aria-pressed="false">25–34</button>
+            <button type="button" class="choice-btn" data-value="35-44" aria-pressed="false">35–44</button>
+            <button type="button" class="choice-btn" data-value="45-54" aria-pressed="false">45–54</button>
+            <button type="button" class="choice-btn" data-value="55+" aria-pressed="false">55 or older</button>
+            <button type="button" class="choice-btn" data-value="prefer_not" aria-pressed="false">Prefer not to say</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>6. How often do you shop online? <span class="req">*</span></label>
+          <input type="hidden" id="shopping-freq" value="" required />
+          <div class="choice-group" data-target="shopping-freq" role="radiogroup" aria-label="Online shopping frequency">
+            <button type="button" class="choice-btn" data-value="weekly" aria-pressed="false">Weekly or more</button>
+            <button type="button" class="choice-btn" data-value="monthly" aria-pressed="false">A few times a month</button>
+            <button type="button" class="choice-btn" data-value="occasionally" aria-pressed="false">Every few months</button>
+            <button type="button" class="choice-btn" data-value="rarely" aria-pressed="false">Rarely</button>
           </div>
         </div>
 
@@ -280,6 +283,6 @@
 
   <script src="./config.js"></script>
   <script src="./api_client.js?v=12"></script>
-  <script src="./app.js?v=13"></script>
+  <script src="./app.js?v=14"></script>
 </body>
 </html>
