@@ -91,6 +91,12 @@
     return `<span class="price-tag" aria-label="$${fixed}"><span class="price-currency">$</span><span class="price-whole">${whole}</span><span class="price-cents">.${cents}</span></span>`;
   }
 
+  function formatTenureBadge(offer) {
+    if (offer.years_active > 0) return `${offer.years_active} years active`;
+    if (offer.months_active > 0) return `${offer.months_active} months active`;
+    return offer.tenure_short || "<1 year active";
+  }
+
   function formatInt(val) {
     return Number(val).toLocaleString("en-US");
   }
@@ -248,7 +254,7 @@
         </div>
         <div class="terms-col">
           <div class="seller-tenure-line tenure-blue">
-            ${offer.years_active > 0 ? `${offer.years_active} years active` : "&lt;1 year active"}
+            ${escapeHtml(formatTenureBadge(offer))}
           </div>
           <div class="badges-inline">
             <div class="delivery-line">${escapeHtml(offer.delivery_text || sc.delivery_text)}</div>
@@ -316,7 +322,7 @@
           <div class="confirm-price-wrap">${renderPriceHtml(offer, sc)}</div>
         </div>
         <div class="confirm-badges-row">
-          <span class="tenure-blue">${offer.years_active > 0 ? `${offer.years_active} years active` : "&lt;1 year active"}</span>
+          <span class="tenure-blue">${escapeHtml(formatTenureBadge(offer))}</span>
           <span class="delivery-line">${escapeHtml(offer.delivery_text || sc.delivery_text)}</span>
           <span class="warranty-line">${escapeHtml(offer.warranty || sc.warranty)}</span>
         </div>

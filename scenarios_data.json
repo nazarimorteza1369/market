@@ -1,4 +1,4 @@
-﻿{
+{
     "study_title":  "Gazin Market | Product Selection Study",
     "version":  "2.0",
     "scenarios":  [
@@ -102,9 +102,10 @@
                                               "seller_rating":  4.4,
                                               "seller_review_count":  29,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "8 months on Gazin Market",
+                                              "tenure_short":  "8 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  8
                                           },
                                           {
                                               "offer_id":  "usb_charger_low_2",
@@ -116,9 +117,10 @@
                                               "seller_rating":  4.5,
                                               "seller_review_count":  24,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "7 months on Gazin Market",
+                                              "tenure_short":  "7 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  7
                                           },
                                           {
                                               "offer_id":  "usb_charger_low_3",
@@ -130,9 +132,10 @@
                                               "seller_rating":  4.6,
                                               "seller_review_count":  19,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "5 months on Gazin Market",
+                                              "tenure_short":  "5 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  5
                                           },
                                           {
                                               "offer_id":  "usb_charger_low_4",
@@ -144,9 +147,10 @@
                                               "seller_rating":  4.7,
                                               "seller_review_count":  22,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "6 months on Gazin Market",
+                                              "tenure_short":  "6 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  6
                                           },
                                           {
                                               "offer_id":  "usb_charger_low_5",
@@ -158,9 +162,10 @@
                                               "seller_rating":  4.8,
                                               "seller_review_count":  15,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "4 months on Gazin Market",
+                                              "tenure_short":  "4 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  4
                                           }
                                       ]
                       },
@@ -264,9 +269,10 @@
                                               "seller_rating":  4.4,
                                               "seller_review_count":  31,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "8 months on Gazin Market",
+                                              "tenure_short":  "8 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  8
                                           },
                                           {
                                               "offer_id":  "power_bank_low_2",
@@ -278,9 +284,10 @@
                                               "seller_rating":  4.5,
                                               "seller_review_count":  26,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "7 months on Gazin Market",
+                                              "tenure_short":  "7 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  7
                                           },
                                           {
                                               "offer_id":  "power_bank_low_3",
@@ -292,9 +299,10 @@
                                               "seller_rating":  4.6,
                                               "seller_review_count":  21,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "6 months on Gazin Market",
+                                              "tenure_short":  "6 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  6
                                           },
                                           {
                                               "offer_id":  "power_bank_low_4",
@@ -306,9 +314,10 @@
                                               "seller_rating":  4.7,
                                               "seller_review_count":  18,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "5 months on Gazin Market",
+                                              "tenure_short":  "5 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  5
                                           },
                                           {
                                               "offer_id":  "power_bank_low_5",
@@ -320,9 +329,10 @@
                                               "seller_rating":  4.8,
                                               "seller_review_count":  14,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "4 months on Gazin Market",
+                                              "tenure_short":  "4 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  4
                                           }
                                       ]
                       },
@@ -426,9 +436,10 @@
                                               "seller_rating":  4.4,
                                               "seller_review_count":  28,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "8 months on Gazin Market",
+                                              "tenure_short":  "8 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  8
                                           },
                                           {
                                               "offer_id":  "desk_lamp_low_2",
@@ -440,9 +451,10 @@
                                               "seller_rating":  4.5,
                                               "seller_review_count":  23,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "7 months on Gazin Market",
+                                              "tenure_short":  "7 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  7
                                           },
                                           {
                                               "offer_id":  "desk_lamp_low_3",
@@ -454,9 +466,10 @@
                                               "seller_rating":  4.6,
                                               "seller_review_count":  20,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "6 months on Gazin Market",
+                                              "tenure_short":  "6 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  6
                                           },
                                           {
                                               "offer_id":  "desk_lamp_low_4",
@@ -468,9 +481,10 @@
                                               "seller_rating":  4.7,
                                               "seller_review_count":  17,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "5 months on Gazin Market",
+                                              "tenure_short":  "5 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  5
                                           },
                                           {
                                               "offer_id":  "desk_lamp_low_5",
@@ -482,9 +496,10 @@
                                               "seller_rating":  4.8,
                                               "seller_review_count":  16,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "4 months on Gazin Market",
+                                              "tenure_short":  "4 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  4
                                           }
                                       ]
                       },
@@ -588,9 +603,10 @@
                                               "seller_rating":  4.4,
                                               "seller_review_count":  30,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "8 months on Gazin Market",
+                                              "tenure_short":  "8 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  8
                                           },
                                           {
                                               "offer_id":  "mech_keyboard_low_2",
@@ -602,9 +618,10 @@
                                               "seller_rating":  4.5,
                                               "seller_review_count":  25,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "7 months on Gazin Market",
+                                              "tenure_short":  "7 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  7
                                           },
                                           {
                                               "offer_id":  "mech_keyboard_low_3",
@@ -616,9 +633,10 @@
                                               "seller_rating":  4.6,
                                               "seller_review_count":  22,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "6 months on Gazin Market",
+                                              "tenure_short":  "6 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  6
                                           },
                                           {
                                               "offer_id":  "mech_keyboard_low_4",
@@ -630,9 +648,10 @@
                                               "seller_rating":  4.7,
                                               "seller_review_count":  19,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "5 months on Gazin Market",
+                                              "tenure_short":  "5 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  5
                                           },
                                           {
                                               "offer_id":  "mech_keyboard_low_5",
@@ -644,9 +663,10 @@
                                               "seller_rating":  4.8,
                                               "seller_review_count":  15,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "4 months on Gazin Market",
+                                              "tenure_short":  "4 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  4
                                           }
                                       ]
                       },
@@ -750,9 +770,10 @@
                                               "seller_rating":  4.4,
                                               "seller_review_count":  27,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "8 months on Gazin Market",
+                                              "tenure_short":  "8 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  8
                                           },
                                           {
                                               "offer_id":  "bt_speaker_low_2",
@@ -764,9 +785,10 @@
                                               "seller_rating":  4.5,
                                               "seller_review_count":  24,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "7 months on Gazin Market",
+                                              "tenure_short":  "7 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  7
                                           },
                                           {
                                               "offer_id":  "bt_speaker_low_3",
@@ -778,9 +800,10 @@
                                               "seller_rating":  4.6,
                                               "seller_review_count":  21,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "6 months on Gazin Market",
+                                              "tenure_short":  "6 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  6
                                           },
                                           {
                                               "offer_id":  "bt_speaker_low_4",
@@ -792,9 +815,10 @@
                                               "seller_rating":  4.7,
                                               "seller_review_count":  18,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "5 months on Gazin Market",
+                                              "tenure_short":  "5 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  5
                                           },
                                           {
                                               "offer_id":  "bt_speaker_low_5",
@@ -806,9 +830,10 @@
                                               "seller_rating":  4.8,
                                               "seller_review_count":  15,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "4 months on Gazin Market",
+                                              "tenure_short":  "4 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  4
                                           }
                                       ]
                       },
@@ -912,9 +937,10 @@
                                               "seller_rating":  4.4,
                                               "seller_review_count":  31,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "8 months on Gazin Market",
+                                              "tenure_short":  "8 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  8
                                           },
                                           {
                                               "offer_id":  "headphones_low_2",
@@ -926,9 +952,10 @@
                                               "seller_rating":  4.5,
                                               "seller_review_count":  25,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "7 months on Gazin Market",
+                                              "tenure_short":  "7 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  7
                                           },
                                           {
                                               "offer_id":  "headphones_low_3",
@@ -940,9 +967,10 @@
                                               "seller_rating":  4.6,
                                               "seller_review_count":  20,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "6 months on Gazin Market",
+                                              "tenure_short":  "6 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  6
                                           },
                                           {
                                               "offer_id":  "headphones_low_4",
@@ -954,9 +982,10 @@
                                               "seller_rating":  4.7,
                                               "seller_review_count":  17,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "5 months on Gazin Market",
+                                              "tenure_short":  "5 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  5
                                           },
                                           {
                                               "offer_id":  "headphones_low_5",
@@ -968,9 +997,10 @@
                                               "seller_rating":  4.8,
                                               "seller_review_count":  14,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "4 months on Gazin Market",
+                                              "tenure_short":  "4 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  4
                                           }
                                       ]
                       },
@@ -1074,9 +1104,10 @@
                                               "seller_rating":  4.4,
                                               "seller_review_count":  29,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "8 months on Gazin Market",
+                                              "tenure_short":  "8 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  8
                                           },
                                           {
                                               "offer_id":  "travel_mug_low_2",
@@ -1088,9 +1119,10 @@
                                               "seller_rating":  4.5,
                                               "seller_review_count":  23,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "7 months on Gazin Market",
+                                              "tenure_short":  "7 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  7
                                           },
                                           {
                                               "offer_id":  "travel_mug_low_3",
@@ -1102,9 +1134,10 @@
                                               "seller_rating":  4.6,
                                               "seller_review_count":  19,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "6 months on Gazin Market",
+                                              "tenure_short":  "6 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  6
                                           },
                                           {
                                               "offer_id":  "travel_mug_low_4",
@@ -1116,9 +1149,10 @@
                                               "seller_rating":  4.7,
                                               "seller_review_count":  16,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "5 months on Gazin Market",
+                                              "tenure_short":  "5 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  5
                                           },
                                           {
                                               "offer_id":  "travel_mug_low_5",
@@ -1130,9 +1164,10 @@
                                               "seller_rating":  4.8,
                                               "seller_review_count":  15,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "4 months on Gazin Market",
+                                              "tenure_short":  "4 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  4
                                           }
                                       ]
                       },
@@ -1236,9 +1271,10 @@
                                               "seller_rating":  4.4,
                                               "seller_review_count":  30,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "8 months on Gazin Market",
+                                              "tenure_short":  "8 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  8
                                           },
                                           {
                                               "offer_id":  "kettle_low_2",
@@ -1250,9 +1286,10 @@
                                               "seller_rating":  4.5,
                                               "seller_review_count":  26,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "7 months on Gazin Market",
+                                              "tenure_short":  "7 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  7
                                           },
                                           {
                                               "offer_id":  "kettle_low_3",
@@ -1264,9 +1301,10 @@
                                               "seller_rating":  4.6,
                                               "seller_review_count":  22,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "6 months on Gazin Market",
+                                              "tenure_short":  "6 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  6
                                           },
                                           {
                                               "offer_id":  "kettle_low_4",
@@ -1278,9 +1316,10 @@
                                               "seller_rating":  4.7,
                                               "seller_review_count":  18,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "5 months on Gazin Market",
+                                              "tenure_short":  "5 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  5
                                           },
                                           {
                                               "offer_id":  "kettle_low_5",
@@ -1292,9 +1331,10 @@
                                               "seller_rating":  4.8,
                                               "seller_review_count":  14,
                                               "years_active":  0,
-                                              "tenure_text":  "Less than 1 year on Gazin Market",
-                                              "tenure_short":  "\u003c1 yr active",
-                                              "on_time_rate":  "98%"
+                                              "tenure_text":  "4 months on Gazin Market",
+                                              "tenure_short":  "4 months active",
+                                              "on_time_rate":  "98%",
+                                              "months_active":  4
                                           }
                                       ]
                       }

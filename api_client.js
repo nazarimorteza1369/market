@@ -275,7 +275,7 @@
         return postLocalJson("/api/session/start", payload);
       }
 
-      const studyRes = await fetch("./scenarios_data.json?v=5");
+      const studyRes = await fetch("./scenarios_data.json?v=6");
       if (!studyRes.ok) throw new Error("Failed to load scenarios_data.json");
       const studyData = await studyRes.json();
 
